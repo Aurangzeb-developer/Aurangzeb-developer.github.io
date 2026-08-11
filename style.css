@@ -577,3 +577,73 @@ footer {
     }
 
 }
+
+/* =========================================================
+   CONTACT ACTION BUTTONS
+========================================================= */
+
+.contact-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.contact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 130px;
+    padding: 13px 20px;
+
+    background: #ffffff;
+    border: 1px solid #d5dde4;
+    border-radius: 6px;
+
+    color: #17202a;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.contact-button:hover {
+    border-color: #16a085;
+    color: #16a085;
+    transform: translateY(-2px);
+}
+
+.whatsapp-button {
+    background: #16a085;
+    border-color: #16a085;
+    color: #ffffff;
+}
+
+.whatsapp-button:hover {
+    background: #117864;
+    border-color: #117864;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   CONTACT BUTTONS — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .contact-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .contact-button {
+        width: 100%;
+        max-width: 320px;
+    }
+
+}
