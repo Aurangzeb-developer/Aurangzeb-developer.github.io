@@ -2,499 +2,4635 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Aurangzeb Rehmani | GIS & WebGIS Developer</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <meta name="description"
-        content="Aurangzeb Rehmani — GIS & WebGIS Developer specializing in GIS, spatial analysis, WebGIS, Python automation and Google Earth Engine.">
+    <meta
+        name="description"
+        content="Aurangzeb Rehmani — GIS & WebGIS Developer with 7+ years of professional experience in GIS, remote sensing, spatial analysis, WebGIS development, Python automation and Google Earth Engine."
+    >
 
-    <link rel="stylesheet" href="style.css">
+    <meta
+        name="keywords"
+        content="GIS Developer, WebGIS Developer, GIS Analyst, Remote Sensing, ArcGIS, QGIS, Google Earth Engine, Python GIS"
+    >
+
+    <meta
+        name="author"
+        content="Aurangzeb Rehmani"
+    >
+
+    <title>
+        Aurangzeb Rehmani | GIS & WebGIS Developer
+    </title>
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- =====================================================
+         STYLES
+    ====================================================== -->
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ====================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: #f4f8fb;
+
+            color: #172333;
+
+            line-height: 1.75;
+
+            overflow-x: hidden;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        :root {
+
+            --background: #f4f8fb;
+
+            --background-soft: #edf4f8;
+
+            --white: #ffffff;
+
+            --text: #172333;
+
+            --text-dark: #0f1c2b;
+
+            --muted: #617083;
+
+            --border: #dfe8ef;
+
+            --accent: #0c9f91;
+
+            --accent-dark: #08796f;
+
+            --accent-light: #e6f7f4;
+
+            --blue: #2778c8;
+
+            --shadow:
+                0 12px 40px rgba(24, 54, 80, 0.08);
+
+            --shadow-hover:
+                0 22px 55px rgba(24, 54, 80, 0.13);
+
+            --max-width: 1180px;
+        }
+
+
+        .container {
+
+            width:
+                min(
+                    var(--max-width),
+                    calc(100% - 60px)
+                );
+
+            margin: 0 auto;
+        }
+
+
+        section {
+
+            padding: 115px 0;
+
+            scroll-margin-top: 85px;
+        }
+
+
+        /* =====================================================
+           SCROLL PROGRESS
+        ====================================================== */
+
+        .scroll-progress {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 0;
+
+            height: 3px;
+
+            background: var(--accent);
+
+            z-index: 5000;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ====================================================== */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 76px;
+
+            background:
+                rgba(255,255,255,0.93);
+
+            backdrop-filter:
+                blur(18px);
+
+            border-bottom:
+                1px solid transparent;
+
+            z-index: 2000;
+
+            transition: .3s ease;
+        }
+
+
+        .navbar.scrolled {
+
+            border-bottom-color:
+                var(--border);
+
+            box-shadow:
+                0 5px 25px
+                rgba(0,0,0,.04);
+        }
+
+
+        .nav-inner {
+
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            font-size: 21px;
+
+            font-weight: 800;
+
+            color:
+                var(--text-dark);
+
+            letter-spacing: -.6px;
+        }
+
+
+        .logo span {
+
+            color:
+                var(--accent);
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 29px;
+        }
+
+
+        .nav-links a {
+
+            position: relative;
+
+            color:
+                #5d6b7b;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+
+        .nav-links a:not(.hire-nav)::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+
+            bottom: -9px;
+
+            width: 0;
+
+            height: 2px;
+
+            background:
+                var(--accent);
+
+            transition: .25s ease;
+        }
+
+
+        .nav-links a:hover,
+        .nav-links a.active {
+
+            color:
+                var(--accent-dark);
+        }
+
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+
+            width: 100%;
+        }
+
+
+        /* =====================================================
+           HIRE ME BUTTON
+        ====================================================== */
+
+        .hire-nav {
+
+            display:
+                inline-flex !important;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                8px;
+
+            padding:
+                10px 18px;
+
+            border-radius:
+                7px;
+
+            background:
+                var(--accent);
+
+            color:
+                #ffffff !important;
+
+            border:
+                1px solid
+                var(--accent);
+
+            font-weight:
+                750 !important;
+
+            box-shadow:
+                0 6px 18px
+                rgba(12,159,145,.16);
+
+            transition:
+                .3s ease !important;
+        }
+
+
+        .hire-nav:hover {
+
+            background:
+                var(--accent-dark);
+
+            border-color:
+                var(--accent-dark);
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(12,159,145,.22);
+        }
+
+
+        /* =====================================================
+           CONNECT RAIL
+        ====================================================== */
+
+        .connect-rail {
+
+            position: fixed;
+
+            left: 25px;
+
+            bottom: 30px;
+
+            z-index: 1800;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+
+        .connect-label {
+
+            writing-mode:
+                vertical-rl;
+
+            transform:
+                rotate(180deg);
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                3px;
+
+            font-weight:
+                700;
+
+            color:
+                #8a98a8;
+
+            margin-bottom:
+                17px;
+        }
+
+
+        .social-icon {
+
+            position: relative;
+
+            width:
+                42px;
+
+            height:
+                42px;
+
+            margin:
+                5px 0;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border:
+                1px solid
+                #d8e3ea;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(255,255,255,.97);
+
+            color:
+                #667687;
+
+            box-shadow:
+                0 5px 18px
+                rgba(24,54,80,.08);
+
+            transition:
+                transform .3s ease,
+                color .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+
+        .social-icon:hover {
+
+            color:
+                var(--accent);
+
+            border-color:
+                var(--accent);
+
+            transform:
+                translateX(6px)
+                scale(1.08);
+
+            box-shadow:
+                0 10px 25px
+                rgba(12,159,145,.18);
+        }
+
+
+        .social-tooltip {
+
+            position:
+                absolute;
+
+            left:
+                53px;
+
+            top:
+                50%;
+
+            transform:
+                translateY(-50%)
+                translateX(-8px);
+
+            white-space:
+                nowrap;
+
+            padding:
+                8px 12px;
+
+            border-radius:
+                7px;
+
+            background:
+                var(--text-dark);
+
+            color:
+                white;
+
+            font-size:
+                12px;
+
+            font-weight:
+                600;
+
+            opacity:
+                0;
+
+            pointer-events:
+                none;
+
+            transition:
+                .25s ease;
+        }
+
+
+        .social-icon:hover
+        .social-tooltip {
+
+            opacity:
+                1;
+
+            transform:
+                translateY(-50%)
+                translateX(0);
+        }
+
+
+        .connect-line {
+
+            width:
+                1px;
+
+            height:
+                45px;
+
+            background:
+                #ccd8e1;
+
+            margin-top:
+                10px;
+        }
+
+
+        /* =====================================================
+           FLOATING WHATSAPP BUTTON
+        ====================================================== */
+
+        .whatsapp-float {
+
+            position:
+                fixed;
+
+            right:
+                28px;
+
+            bottom:
+                28px;
+
+            z-index:
+                1900;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                10px;
+
+            padding:
+                13px 18px;
+
+            border-radius:
+                50px;
+
+            background:
+                #25d366;
+
+            color:
+                #ffffff;
+
+            font-size:
+                13px;
+
+            font-weight:
+                750;
+
+            box-shadow:
+                0 10px 30px
+                rgba(37,211,102,.25);
+
+            transition:
+                .3s ease;
+        }
+
+
+        .whatsapp-float i {
+
+            font-size:
+                19px;
+        }
+
+
+        .whatsapp-float:hover {
+
+            transform:
+                translateY(-4px);
+
+            background:
+                #1fbd5a;
+
+            box-shadow:
+                0 15px 35px
+                rgba(37,211,102,.32);
+        }
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
+
+        .hero {
+
+            min-height:
+                100vh;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            padding-top:
+                110px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+        }
+
+
+        .hero::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                520px;
+
+            height:
+                520px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(12,159,145,.07);
+
+            filter:
+                blur(70px);
+
+            top:
+                8%;
+
+            right:
+                -120px;
+
+            pointer-events:
+                none;
+        }
+
+
+        .hero::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                350px;
+
+            height:
+                350px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(39,120,200,.055);
+
+            filter:
+                blur(70px);
+
+            bottom:
+                -100px;
+
+            left:
+                15%;
+
+            pointer-events:
+                none;
+        }
+
+
+        .hero-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1.1fr .9fr;
+
+            gap:
+                75px;
+
+            align-items:
+                center;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        /* =====================================================
+           HERO EYEBROW
+        ====================================================== */
+
+        .eyebrow {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            color:
+                var(--accent-dark);
+
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                2px;
+
+            margin-bottom:
+                21px;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        /*
+           No dash before the eyebrow.
+        */
+
+
+        /* =====================================================
+           HERO TITLE
+        ====================================================== */
+
+        .hero h1 {
+
+            font-size:
+                clamp(50px, 7vw, 82px);
+
+            line-height:
+                1.03;
+
+            letter-spacing:
+                -3px;
+
+            color:
+                var(--text-dark);
+
+            max-width:
+                850px;
+        }
+
+
+        /*
+           IMPORTANT:
+           The ampersand is completely normal.
+           No box.
+           No border.
+           No background.
+           No highlight.
+        */
+
+
+        .hero h1 .webgis {
+
+            color:
+                var(--accent);
+        }
+
+
+        .hero-description {
+
+            max-width:
+                690px;
+
+            margin-top:
+                28px;
+
+            margin-bottom:
+                31px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                18px;
+
+            line-height:
+                1.8;
+        }
+
+
+        /* =====================================================
+           HERO BUTTONS
+        ====================================================== */
+
+        .hero-buttons {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                13px;
+        }
+
+
+        .btn {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                10px;
+
+            padding:
+                14px 22px;
+
+            border-radius:
+                8px;
+
+            font-size:
+                14px;
+
+            font-weight:
+                750;
+
+            transition:
+                .3s ease;
+
+            cursor:
+                pointer;
+        }
+
+
+        .btn-primary {
+
+            color:
+                white;
+
+            background:
+                var(--accent);
+
+            border:
+                1px solid
+                var(--accent);
+        }
+
+
+        .btn-primary:hover {
+
+            background:
+                var(--accent-dark);
+
+            border-color:
+                var(--accent-dark);
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 13px 30px
+                rgba(12,159,145,.20);
+        }
+
+
+        .btn-outline {
+
+            color:
+                var(--text-dark);
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+        }
+
+
+        .btn-outline:hover {
+
+            border-color:
+                var(--accent);
+
+            color:
+                var(--accent-dark);
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        /* =====================================================
+           TECH CHIPS
+        ====================================================== */
+
+        .tech-line {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                9px;
+
+            margin-top:
+                35px;
+        }
+
+
+        .tech-chip {
+
+            padding:
+                7px 12px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                6px;
+
+            background:
+                rgba(255,255,255,.75);
+
+            color:
+                #657486;
+
+            font-size:
+                12px;
+
+            font-weight:
+                600;
+        }
+
+
+        /* =====================================================
+           HERO MAP VISUAL
+        ====================================================== */
+
+        .hero-visual {
+
+            min-height:
+                440px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            position:
+                relative;
+        }
+
+
+        .map-orbit {
+
+            width:
+                335px;
+
+            height:
+                335px;
+
+            border:
+                1px solid
+                rgba(12,159,145,.25);
+
+            border-radius:
+                50%;
+
+            position:
+                relative;
+
+            animation:
+                floating 6s
+                ease-in-out
+                infinite;
+        }
+
+
+        .map-orbit::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                28px;
+
+            border:
+                1px dashed
+                rgba(39,120,200,.25);
+
+            border-radius:
+                50%;
+        }
+
+
+        .map-orbit::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                67px;
+
+            border:
+                1px solid
+                rgba(12,159,145,.12);
+
+            border-radius:
+                50%;
+        }
+
+
+        .map-core {
+
+            position:
+                absolute;
+
+            width:
+                190px;
+
+            height:
+                190px;
+
+            top:
+                50%;
+
+            left:
+                50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border:
+                1px solid
+                rgba(12,159,145,.25);
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(255,255,255,.90);
+
+            backdrop-filter:
+                blur(15px);
+
+            box-shadow:
+                0 20px 60px
+                rgba(24,54,80,.10);
+        }
+
+
+        .map-core i {
+
+            color:
+                var(--accent);
+
+            font-size:
+                47px;
+
+            margin-bottom:
+                13px;
+        }
+
+
+        .map-core strong {
+
+            font-size:
+                16px;
+
+            color:
+                var(--text-dark);
+        }
+
+
+        .map-core small {
+
+            color:
+                var(--muted);
+
+            font-size:
+                11px;
+
+            margin-top:
+                4px;
+        }
+
+
+        .map-point {
+
+            position:
+                absolute;
+
+            width:
+                10px;
+
+            height:
+                10px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--accent);
+
+            box-shadow:
+                0 0 0 6px
+                rgba(12,159,145,.10);
+        }
+
+
+        .point-1 {
+            top: 16%;
+            left: 50%;
+        }
+
+
+        .point-2 {
+            top: 60%;
+            right: 6%;
+        }
+
+
+        .point-3 {
+            bottom: 10%;
+            left: 27%;
+        }
+
+
+        .point-4 {
+            top: 36%;
+            left: 3%;
+        }
+
+
+        @keyframes floating {
+
+            0%,100% {
+
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-13px);
+            }
+
+        }
+
+
+        /* =====================================================
+           SECTION HEADINGS
+        ====================================================== */
+
+        .section-heading {
+
+            margin-bottom:
+                55px;
+        }
+
+
+        .section-number {
+
+            color:
+                var(--accent-dark);
+
+            font-size:
+                12px;
+
+            letter-spacing:
+                2.5px;
+
+            font-weight:
+                800;
+
+            margin-bottom:
+                12px;
+        }
+
+
+        .section-heading h2 {
+
+            font-size:
+                clamp(35px,5vw,52px);
+
+            line-height:
+                1.15;
+
+            letter-spacing:
+                -1.5px;
+
+            color:
+                var(--text-dark);
+        }
+
+
+        .section-heading p {
+
+            max-width:
+                720px;
+
+            margin-top:
+                17px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                16px;
+        }
+
+
+        /* =====================================================
+           ABOUT
+        ====================================================== */
+
+        .about-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1.08fr .92fr;
+
+            gap:
+                75px;
+
+            align-items:
+                center;
+        }
+
+
+        .about-text p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                16px;
+
+            margin-bottom:
+                21px;
+        }
+
+
+        .about-text strong {
+
+            color:
+                var(--text-dark);
+        }
+
+
+        .about-stats {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap:
+                17px;
+        }
+
+
+        .stat-card {
+
+            padding:
+                31px;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                11px;
+
+            box-shadow:
+                var(--shadow);
+
+            transition:
+                .3s ease;
+        }
+
+
+        .stat-card:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                rgba(12,159,145,.35);
+
+            box-shadow:
+                var(--shadow-hover);
+        }
+
+
+        .stat-card strong {
+
+            display:
+                block;
+
+            font-size:
+                32px;
+
+            color:
+                var(--accent);
+
+            line-height:
+                1.2;
+
+            margin-bottom:
+                6px;
+        }
+
+
+        .stat-card span {
+
+            color:
+                var(--muted);
+
+            font-size:
+                13px;
+
+            font-weight:
+                600;
+        }
+
+
+        /* =====================================================
+           SERVICES
+        ====================================================== */
+
+        .services-section {
+
+            background:
+                var(--background-soft);
+        }
+
+
+        .services-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(4,1fr);
+
+            gap:
+                18px;
+        }
+
+
+        .service-card {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                11px;
+
+            padding:
+                31px 27px;
+
+            box-shadow:
+                0 7px 28px
+                rgba(24,54,80,.055);
+
+            transition:
+                .35s ease;
+        }
+
+
+        .service-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            border-color:
+                rgba(12,159,145,.32);
+
+            box-shadow:
+                var(--shadow-hover);
+        }
+
+
+        .service-icon {
+
+            width:
+                48px;
+
+            height:
+                48px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                9px;
+
+            background:
+                var(--accent-light);
+
+            color:
+                var(--accent-dark);
+
+            font-size:
+                20px;
+
+            margin-bottom:
+                22px;
+        }
+
+
+        .service-card h3 {
+
+            font-size:
+                18px;
+
+            color:
+                var(--text-dark);
+
+            margin-bottom:
+                11px;
+        }
+
+
+        .service-card p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                14px;
+
+            line-height:
+                1.75;
+        }
+
+
+        /* =====================================================
+           PROJECTS
+        ====================================================== */
+
+        .projects-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap:
+                23px;
+        }
+
+
+        .project-card {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                13px;
+
+            overflow:
+                hidden;
+
+            box-shadow:
+                var(--shadow);
+
+            transition:
+                transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+        }
+
+
+        .project-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            border-color:
+                rgba(12,159,145,.35);
+
+            box-shadow:
+                var(--shadow-hover);
+        }
+
+
+        .project-preview {
+
+            height:
+                235px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8f5f3,
+                    #edf5fb
+                );
+        }
+
+
+        .project-preview::before {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                0;
+
+            background-image:
+                linear-gradient(
+                    rgba(12,159,145,.09) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(12,159,145,.09) 1px,
+                    transparent 1px
+                );
+
+            background-size:
+                35px 35px;
+
+            transform:
+                perspective(600px)
+                rotateX(55deg)
+                scale(1.5);
+
+            transform-origin:
+                center bottom;
+
+            transition:
+                .5s ease;
+        }
+
+
+        .project-card:hover
+        .project-preview::before {
+
+            transform:
+                perspective(600px)
+                rotateX(40deg)
+                scale(1.7);
+        }
+
+
+        .project-preview::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                130px;
+
+            height:
+                130px;
+
+            border-radius:
+                50%;
+
+            border:
+                1px solid
+                rgba(12,159,145,.20);
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(-50%,-50%);
+        }
+
+
+        .project-map-label {
+
+            position:
+                absolute;
+
+            left:
+                25px;
+
+            top:
+                21px;
+
+            z-index:
+                3;
+
+            padding:
+                7px 10px;
+
+            border-radius:
+                5px;
+
+            background:
+                rgba(255,255,255,.88);
+
+            border:
+                1px solid
+                rgba(12,159,145,.15);
+
+            color:
+                var(--accent-dark);
+
+            font-size:
+                10px;
+
+            letter-spacing:
+                1.8px;
+
+            font-weight:
+                800;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        .project-center-icon {
+
+            position:
+                absolute;
+
+            z-index:
+                3;
+
+            left:
+                50%;
+
+            top:
+                50%;
+
+            transform:
+                translate(-50%,-50%);
+
+            width:
+                78px;
+
+            height:
+                78px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(255,255,255,.92);
+
+            color:
+                var(--accent);
+
+            font-size:
+                29px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(24,54,80,.10);
+        }
+
+
+        .project-content {
+
+            padding:
+                31px;
+        }
+
+
+        .project-category {
+
+            color:
+                var(--accent-dark);
+
+            font-size:
+                11px;
+
+            letter-spacing:
+                1.7px;
+
+            text-transform:
+                uppercase;
+
+            font-weight:
+                800;
+
+            margin-bottom:
+                10px;
+        }
+
+
+        .project-content h3 {
+
+            color:
+                var(--text-dark);
+
+            font-size:
+                23px;
+
+            line-height:
+                1.3;
+
+            margin-bottom:
+                12px;
+        }
+
+
+        .project-content p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                14px;
+
+            line-height:
+                1.75;
+
+            margin-bottom:
+                19px;
+        }
+
+
+        .project-tags {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                7px;
+
+            margin-bottom:
+                22px;
+        }
+
+
+        .project-tag {
+
+            padding:
+                6px 9px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                5px;
+
+            color:
+                #68788a;
+
+            font-size:
+                10px;
+
+            font-weight:
+                650;
+
+            background:
+                #fafcfd;
+        }
+
+
+        .project-links {
+
+            display:
+                flex;
+
+            gap:
+                18px;
+
+            align-items:
+                center;
+        }
+
+
+        .project-links a {
+
+            color:
+                var(--accent-dark);
+
+            font-size:
+                13px;
+
+            font-weight:
+                750;
+
+            transition:
+                .25s ease;
+        }
+
+
+        .project-links a:hover {
+
+            color:
+                var(--blue);
+
+            transform:
+                translateX(3px);
+        }
+
+
+        /* =====================================================
+           SKILLS
+        ====================================================== */
+
+        .skills-section {
+
+            background:
+                var(--background-soft);
+        }
+
+
+        .skills-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                18px;
+        }
+
+
+        .skill-group {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                10px;
+
+            padding:
+                28px;
+
+            box-shadow:
+                0 7px 28px
+                rgba(24,54,80,.045);
+        }
+
+
+        .skill-group h3 {
+
+            font-size:
+                16px;
+
+            color:
+                var(--text-dark);
+
+            margin-bottom:
+                18px;
+        }
+
+
+        .skill-list {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                8px;
+        }
+
+
+        .skill {
+
+            padding:
+                7px 10px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                5px;
+
+            color:
+                #657486;
+
+            font-size:
+                11px;
+
+            font-weight:
+                600;
+
+            transition:
+                .25s ease;
+        }
+
+
+        .skill:hover {
+
+            color:
+                var(--accent-dark);
+
+            border-color:
+                rgba(12,159,145,.35);
+
+            background:
+                var(--accent-light);
+        }
+
+
+        /* =====================================================
+           CONTACT
+        ====================================================== */
+
+        .contact-box {
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            padding:
+                58px;
+
+            border:
+                1px solid
+                rgba(12,159,145,.18);
+
+            border-radius:
+                15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #edf9f7
+                );
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .contact-box::after {
+
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                300px;
+
+            height:
+                300px;
+
+            border-radius:
+                50%;
+
+            right:
+                -100px;
+
+            top:
+                -130px;
+
+            background:
+                rgba(12,159,145,.08);
+        }
+
+
+        .contact-content {
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        .contact-box h2 {
+
+            font-size:
+                clamp(34px,5vw,53px);
+
+            line-height:
+                1.12;
+
+            letter-spacing:
+                -1.5px;
+
+            color:
+                var(--text-dark);
+
+            margin-top:
+                10px;
+        }
+
+
+        .contact-box p {
+
+            max-width:
+                690px;
+
+            margin-top:
+                15px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                16px;
+        }
+
+
+        .contact-buttons {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                12px;
+
+            margin-top:
+                30px;
+        }
+
+
+        .contact-btn {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                9px;
+
+            min-height:
+                48px;
+
+            padding:
+                11px 19px;
+
+            border-radius:
+                8px;
+
+            border:
+                1px solid
+                var(--border);
+
+            background:
+                white;
+
+            color:
+                var(--text-dark);
+
+            font-size:
+                13px;
+
+            font-weight:
+                750;
+
+            box-shadow:
+                0 5px 18px
+                rgba(24,54,80,.06);
+
+            transition:
+                .3s ease;
+        }
+
+
+        .contact-btn:hover {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(24,54,80,.11);
+        }
+
+
+        /* =====================================================
+           FIVERR
+        ====================================================== */
+
+        .fiverr-btn {
+
+            border-color:
+                #20b486;
+
+            color:
+                #168965;
+
+            background:
+                #effbf6;
+        }
+
+
+        .fiverr-btn:hover {
+
+            background:
+                #20b486;
+
+            color:
+                white;
+        }
+
+
+        /* =====================================================
+           UPWORK
+        ====================================================== */
+
+        .upwork-btn {
+
+            border-color:
+                #35a87b;
+
+            color:
+                #23845f;
+
+            background:
+                #effaf5;
+        }
+
+
+        .upwork-btn:hover {
+
+            background:
+                #35a87b;
+
+            color:
+                white;
+        }
+
+
+        /* =====================================================
+           FREELANCER
+        ====================================================== */
+
+        .freelancer-btn {
+
+            border-color:
+                #2588d8;
+
+            color:
+                #1c6eaf;
+
+            background:
+                #eef7fd;
+        }
+
+
+        .freelancer-btn:hover {
+
+            background:
+                #2588d8;
+
+            color:
+                white;
+        }
+
+
+        /* =====================================================
+           WHATSAPP CONTACT
+        ====================================================== */
+
+        .whatsapp-btn {
+
+            border-color:
+                #38b978;
+
+            color:
+                #218c58;
+
+            background:
+                #f0fbf5;
+        }
+
+
+        .whatsapp-btn:hover {
+
+            background:
+                #38b978;
+
+            color:
+                white;
+        }
+
+
+        /* =====================================================
+           LINKEDIN
+        ====================================================== */
+
+        .linkedin-btn {
+
+            border-color:
+                #3b82c4;
+
+            color:
+                #21679e;
+
+            background:
+                #f0f7fd;
+        }
+
+
+        .linkedin-btn:hover {
+
+            background:
+                #3b82c4;
+
+            color:
+                white;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+
+            padding:
+                38px 0;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            background:
+                white;
+
+            color:
+                #738294;
+
+            font-size:
+                12px;
+        }
+
+
+        .footer-inner {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1050px) {
+
+            .nav-links {
+
+                gap:
+                    18px;
+            }
+
+
+            .hero-grid {
+
+                gap:
+                    40px;
+            }
+
+
+            .services-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        @media (max-width: 900px) {
+
+            .hero-grid,
+            .about-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .hero-visual {
+
+                min-height:
+                    350px;
+            }
+
+
+            .hero {
+
+                padding-top:
+                    130px;
+            }
+
+
+            .skills-grid {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        @media (max-width: 760px) {
+
+            .container {
+
+                width:
+                    calc(100% - 32px);
+            }
+
+
+            section {
+
+                padding:
+                    85px 0;
+            }
+
+
+            .navbar {
+
+                height:
+                    66px;
+            }
+
+
+            .nav-links {
+
+                display:
+                    none;
+            }
+
+
+            .hero h1 {
+
+                font-size:
+                    clamp(43px,13vw,65px);
+
+                letter-spacing:
+                    -2px;
+            }
+
+
+            .hero-description {
+
+                font-size:
+                    16px;
+            }
+
+
+            .map-orbit {
+
+                width:
+                    270px;
+
+                height:
+                    270px;
+            }
+
+
+            .map-core {
+
+                width:
+                    155px;
+
+                height:
+                    155px;
+            }
+
+
+            .map-core i {
+
+                font-size:
+                    38px;
+            }
+
+
+            .projects-grid,
+            .services-grid,
+            .skills-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .about-stats {
+
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+
+            /* MOBILE SOCIAL BAR */
+
+            .connect-rail {
+
+                left:
+                    auto;
+
+                right:
+                    15px;
+
+                bottom:
+                    76px;
+
+                flex-direction:
+                    row;
+
+                padding:
+                    7px;
+
+                border:
+                    1px solid
+                    var(--border);
+
+                border-radius:
+                    12px;
+
+                background:
+                    rgba(255,255,255,.95);
+
+                backdrop-filter:
+                    blur(15px);
+
+                box-shadow:
+                    0 12px 35px
+                    rgba(24,54,80,.12);
+            }
+
+
+            .connect-label,
+            .connect-line {
+
+                display:
+                    none;
+            }
+
+
+            .social-icon {
+
+                width:
+                    40px;
+
+                height:
+                    40px;
+
+                margin:
+                    0 2px;
+            }
+
+
+            .social-tooltip {
+
+                left:
+                    auto;
+
+                right:
+                    0;
+
+                top:
+                    -42px;
+
+                transform:
+                    translateY(7px);
+            }
+
+
+            .social-icon:hover
+            .social-tooltip {
+
+                transform:
+                    translateY(0);
+            }
+
+
+            /* MOBILE WHATSAPP */
+
+            .whatsapp-float {
+
+                right:
+                    15px;
+
+                bottom:
+                    15px;
+
+                padding:
+                    12px 16px;
+
+                font-size:
+                    12px;
+            }
+
+
+            .contact-box {
+
+                padding:
+                    35px 25px;
+            }
+
+
+            .contact-buttons {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+            }
+
+
+            .contact-btn {
+
+                width:
+                    100%;
+            }
+
+
+            .footer-inner {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+            }
+
+        }
+
+
+        /* =====================================================
+           REDUCED MOTION
+        ====================================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+
+                scroll-behavior:
+                    auto;
+            }
+
+
+            *,
+            *::before {
+
+                animation:
+                    none !important;
+
+                transition:
+                    none !important;
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-    <!-- =========================
-         NAVIGATION
-    ========================== -->
 
-    <header class="navbar">
+<!-- =====================================================
+     SCROLL PROGRESS
+====================================================== -->
 
-        <div class="container nav-container">
+<div
+    class="scroll-progress"
+    id="scrollProgress"
+></div>
 
-            <a href="#home" class="logo">
-                Aurangzeb<span>.</span>
+
+
+<!-- =====================================================
+     NAVIGATION
+====================================================== -->
+
+<header
+    class="navbar"
+    id="navbar"
+>
+
+    <div class="container nav-inner">
+
+
+        <a
+            href="#home"
+            class="logo"
+        >
+
+            Aurangzeb<span>.</span>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+
+            <a
+                href="#home"
+                class="active"
+            >
+                Home
             </a>
 
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#projects">Projects</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-            </nav>
 
-            <a href="#contact" class="nav-button">
+            <a href="#about">
+                About
+            </a>
+
+
+            <a href="#services">
+                Services
+            </a>
+
+
+            <a href="#projects">
+                Projects
+            </a>
+
+
+            <a href="#skills">
+                Skills
+            </a>
+
+
+            <a href="#contact">
+                Contact
+            </a>
+
+
+            <!-- HIRE ME -->
+
+            <a
+                href="#contact"
+                class="hire-nav"
+            >
+
                 Hire Me
+
+                <i
+                    class="fa-solid fa-arrow-right"
+                ></i>
+
             </a>
+
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     LEFT SOCIAL CONNECT
+====================================================== -->
+
+<aside class="connect-rail">
+
+
+    <div class="connect-label">
+        CONNECT
+    </div>
+
+
+    <!-- GITHUB -->
+
+    <a
+        href="https://github.com/Aurangzeb-developer"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-icon"
+        aria-label="GitHub"
+    >
+
+        <i
+            class="fa-brands fa-github"
+        ></i>
+
+
+        <span class="social-tooltip">
+            GitHub — Code & Projects
+        </span>
+
+    </a>
+
+
+    <!-- LINKEDIN -->
+
+    <a
+        href="https://www.linkedin.com/in/aurangzeb-gis-expert/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-icon"
+        aria-label="LinkedIn"
+    >
+
+        <i
+            class="fa-brands fa-linkedin-in"
+        ></i>
+
+
+        <span class="social-tooltip">
+            LinkedIn — Professional Profile
+        </span>
+
+    </a>
+
+
+    <!-- YOUTUBE -->
+
+    <a
+        href="https://www.youtube.com/@aurangzebrehmani"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-icon"
+        aria-label="YouTube"
+    >
+
+        <i
+            class="fa-brands fa-youtube"
+        ></i>
+
+
+        <span class="social-tooltip">
+            YouTube — GIS & WebGIS Videos
+        </span>
+
+    </a>
+
+
+    <!-- INSTAGRAM -->
+
+    <a
+        href="https://www.instagram.com/az_rehmani/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-icon"
+        aria-label="Instagram"
+    >
+
+        <i
+            class="fa-brands fa-instagram"
+        ></i>
+
+
+        <span class="social-tooltip">
+            Instagram — Visual Updates
+        </span>
+
+    </a>
+
+
+    <div class="connect-line"></div>
+
+</aside>
+
+
+
+<!-- =====================================================
+     FLOATING WHATSAPP
+====================================================== -->
+
+<a
+    href="https://wa.me/923034161682"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chat with Aurangzeb on WhatsApp"
+>
+
+    <i
+        class="fa-brands fa-whatsapp"
+    ></i>
+
+    <span>
+        Chat on WhatsApp
+    </span>
+
+</a>
+
+
+
+<!-- =====================================================
+     MAIN
+====================================================== -->
+
+<main>
+
+
+
+<!-- =====================================================
+     HERO
+====================================================== -->
+
+<section
+    class="hero"
+    id="home"
+>
+
+    <div class="container hero-grid">
+
+
+        <div class="hero-content">
+
+
+            <div class="eyebrow">
+
+                GIS • WEBGIS • REMOTE SENSING
+
+            </div>
+
+
+            <h1>
+
+                GIS &
+
+                <span class="webgis">
+                    WebGIS
+                </span>
+
+                <br>
+
+                Developer
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                I build spatial data solutions,
+                interactive WebGIS applications,
+                remote sensing workflows and
+                GIS automation tools that turn
+                geographic data into practical
+                decision-support systems.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <a
+                    href="#projects"
+                    class="btn btn-primary"
+                >
+
+                    View Projects
+
+                    <i
+                        class="fa-solid fa-arrow-right"
+                    ></i>
+
+                </a>
+
+
+                <a
+                    href="#contact"
+                    class="btn btn-outline"
+                >
+
+                    Let's Work Together
+
+                </a>
+
+
+            </div>
+
+
+            <div class="tech-line">
+
+                <span class="tech-chip">
+                    QGIS
+                </span>
+
+                <span class="tech-chip">
+                    ArcGIS Pro
+                </span>
+
+                <span class="tech-chip">
+                    Python
+                </span>
+
+                <span class="tech-chip">
+                    Google Earth Engine
+                </span>
+
+                <span class="tech-chip">
+                    Leaflet
+                </span>
+
+                <span class="tech-chip">
+                    GeoJSON
+                </span>
+
+            </div>
+
 
         </div>
 
-    </header>
 
 
-    <!-- =========================
-         HERO SECTION
-    ========================== -->
+        <!-- HERO VISUAL -->
 
-    <main>
+        <div class="hero-visual">
 
-        <section id="home" class="hero">
 
-            <div class="container hero-container">
+            <div class="map-orbit">
 
-                <div class="hero-content">
 
-                    <p class="eyebrow">
-                        GIS • WebGIS • Spatial Solutions
-                    </p>
+                <div
+                    class="map-point point-1"
+                ></div>
 
-                    <h1>
-                        GIS & WebGIS
-                        <span>Developer</span>
-                    </h1>
 
-                    <p class="hero-text">
-                        I build interactive maps, spatial applications,
-                        GIS automation workflows and geospatial solutions
-                        that turn spatial data into useful digital products.
-                    </p>
+                <div
+                    class="map-point point-2"
+                ></div>
 
-                    <div class="hero-buttons">
 
-                        <a href="#projects" class="button primary">
-                            View Projects
-                        </a>
+                <div
+                    class="map-point point-3"
+                ></div>
 
-                        <a href="#contact" class="button secondary">
-                            Let's Work Together
-                        </a>
 
-                    </div>
+                <div
+                    class="map-point point-4"
+                ></div>
 
-                    <div class="tech-line">
-                        <span>QGIS</span>
-                        <span>ArcGIS Pro</span>
-                        <span>Python</span>
-                        <span>WebGIS</span>
-                        <span>Google Earth Engine</span>
-                    </div>
 
-                </div>
+                <div class="map-core">
 
-            </div>
 
-        </section>
+                    <i
+                        class="fa-solid fa-map-location-dot"
+                    ></i>
 
 
-        <!-- =========================
-             ABOUT
-        ========================== -->
+                    <strong>
+                        Spatial Intelligence
+                    </strong>
 
-        <section id="about" class="section">
 
-            <div class="container">
-
-                <p class="section-label">
-                    ABOUT ME
-                </p>
-
-                <h2>
-                    Turning spatial data into
-                    <span>practical solutions.</span>
-                </h2>
-
-                <p class="section-text">
-                    I'm Aurangzeb Rehmani, a GIS professional and
-                    developer specializing in GIS development,
-                    WebGIS, spatial analysis, mapping and geospatial
-                    automation.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             SERVICES
-        ========================== -->
-
-        <section id="services" class="section section-dark">
-
-            <div class="container">
-
-                <p class="section-label">
-                    SERVICES
-                </p>
-
-                <h2>
-                    What I can build
-                </h2>
-
-                <div class="services-grid">
-
-                    <div class="service-card">
-
-                        <h3>
-                            GIS & Spatial Analysis
-                        </h3>
-
-                        <p>
-                            GIS mapping, spatial analysis,
-                            cartography and geospatial data processing.
-                        </p>
-
-                    </div>
-
-
-                    <div class="service-card">
-
-                        <h3>
-                            WebGIS Development
-                        </h3>
-
-                        <p>
-                            Interactive web maps and browser-based
-                            GIS applications.
-                        </p>
-
-                    </div>
-
-
-                    <div class="service-card">
-
-                        <h3>
-                            GIS Automation
-                        </h3>
-
-                        <p>
-                            Python-based workflows for automating
-                            repetitive GIS and spatial-data tasks.
-                        </p>
-
-                    </div>
-
-
-                    <div class="service-card">
-
-                        <h3>
-                            Google Earth Engine
-                        </h3>
-
-                        <p>
-                            Remote sensing, satellite data analysis,
-                            monitoring and visualization.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             PROJECTS
-        ========================== -->
-
-        <section id="projects" class="section">
-
-            <div class="container">
-
-                <p class="section-label">
-                    SELECTED WORK
-                </p>
-
-                <h2>
-                    Featured Projects
-                </h2>
-
-                <div class="projects-grid">
-
-
-                    <!-- PROJECT 1 -->
-
-                    <article class="project-card">
-
-                        <div class="project-image">
-                            WebGIS
-                        </div>
-
-                        <div class="project-content">
-
-                            <p class="project-category">
-                                WebGIS • QGIS
-                            </p>
-
-                            <h3>
-                                Interactive WebGIS Map
-                            </h3>
-
-                            <p>
-                                Interactive WebGIS application
-                                created from QGIS using the
-                                QGIS2Web workflow.
-                            </p>
-
-                            <a
-                                href="https://github.com/Aurangzeb-developer/qgis-qgis2web-interactive-webgis"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="project-link">
-
-                                View Case Study →
-
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 2 — FUTURE -->
-
-                    <article class="project-card">
-
-                        <div class="project-image">
-                            Remote Sensing
-                        </div>
-
-                        <div class="project-content">
-
-                            <p class="project-category">
-                                Google Earth Engine
-                            </p>
-
-                            <h3>
-                                Rice Crop Monitoring
-                            </h3>
-
-                            <p>
-                                Satellite-based crop monitoring
-                                and spatial analysis using
-                                Google Earth Engine.
-                            </p>
-
-                            <span class="project-coming">
-                                Coming Soon
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- PROJECT 3 — FUTURE -->
-
-                    <article class="project-card">
-
-                        <div class="project-image">
-                            GIS
-                        </div>
-
-                        <div class="project-content">
-
-                            <p class="project-category">
-                                GIS • Spatial Analysis
-                            </p>
-
-                            <h3>
-                                Geospatial Analysis Project
-                            </h3>
-
-                            <p>
-                                A practical GIS workflow demonstrating
-                                spatial data processing and visualization.
-                            </p>
-
-                            <span class="project-coming">
-                                Coming Soon
-                            </span>
-
-                        </div>
-
-                    </article>
+                    <small>
+                        GIS • Data • Maps
+                    </small>
 
 
                 </div>
 
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             SKILLS
-        ========================== -->
-
-        <section id="skills" class="section section-dark">
-
-            <div class="container">
-
-                <p class="section-label">
-                    TECHNOLOGY
-                </p>
-
-                <h2>
-                    Tools & Skills
-                </h2>
-
-                <div class="skills-list">
-
-                    <span>QGIS</span>
-                    <span>ArcGIS Pro</span>
-                    <span>Python</span>
-                    <span>Google Earth Engine</span>
-                    <span>WebGIS</span>
-                    <span>JavaScript</span>
-                    <span>Leaflet</span>
-                    <span>PostGIS</span>
-                    <span>GeoPandas</span>
-                    <span>Rasterio</span>
-
-                </div>
 
             </div>
 
-        </section>
+
+        </div>
 
 
-        <!-- =========================
-             CONTACT
-        ========================== -->
+    </div>
 
-        <section id="contact" class="section contact-section">
+</section>
 
-            <div class="container contact-container">
 
-                <p class="section-label">
-                    CONTACT
-                </p>
 
-                <h2>
-                    Have a GIS project?
-                </h2>
+<!-- =====================================================
+     ABOUT
+====================================================== -->
+
+<section
+    id="about"
+>
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <div class="section-number">
+                01 — ABOUT
+            </div>
+
+
+            <h2>
+
+                Turning 7 years of
+                geospatial experience
+                into practical solutions.
+
+            </h2>
+
+
+            <p>
+
+                Combining professional GIS experience
+                with modern web technologies to create
+                useful geospatial systems.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="about-grid">
+
+
+            <div class="about-text">
+
 
                 <p>
-                    Let's discuss how I can turn your spatial
-                    data into a useful digital solution.
+
+                    I'm <strong>Aurangzeb Rehmani</strong>,
+                    a GIS & WebGIS Developer with
+                    <strong>7+ years of professional
+                    experience</strong> in GIS, remote
+                    sensing, spatial analysis, mapping
+                    and geospatial development.
+
                 </p>
 
 
-                <!-- CONTACT / FREELANCING BUTTONS -->
+                <p>
+
+                    My work combines traditional GIS
+                    expertise with modern web technologies
+                    to build practical, interactive and
+                    decision-support solutions.
+
+                </p>
+
+
+                <p>
+
+                    I work with vector and raster
+                    datasets, administrative boundaries,
+                    satellite imagery, spatial databases,
+                    WebGIS applications and geospatial
+                    automation workflows.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="about-stats">
+
+
+                <!-- EXPERIENCE -->
+
+                <div class="stat-card">
+
+                    <strong>
+                        7+
+                    </strong>
+
+                    <span>
+                        Years Professional Experience
+                    </span>
+
+                </div>
+
+
+                <!-- GIS -->
+
+                <div class="stat-card">
+
+                    <strong>
+                        GIS
+                    </strong>
+
+                    <span>
+                        Spatial Analysis
+                    </span>
+
+                </div>
+
+
+                <!-- WEBGIS -->
+
+                <div class="stat-card">
+
+                    <strong>
+                        WebGIS
+                    </strong>
+
+                    <span>
+                        Interactive Mapping
+                    </span>
+
+                </div>
+
+
+                <!-- REMOTE SENSING -->
+
+                <div class="stat-card">
+
+                    <strong>
+                        RS
+                    </strong>
+
+                    <span>
+                        Remote Sensing
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERVICES
+====================================================== -->
+
+<section
+    id="services"
+    class="services-section"
+>
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <div class="section-number">
+                02 — SERVICES
+            </div>
+
+
+            <h2>
+                What I can build.
+            </h2>
+
+
+            <p>
+
+                Geospatial solutions ranging from
+                desktop GIS analysis to browser-based
+                interactive mapping applications.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="services-grid">
+
+
+            <article class="service-card">
+
+
+                <div class="service-icon">
+
+                    <i
+                        class="fa-solid fa-layer-group"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+                    GIS & Spatial Analysis
+                </h3>
+
+
+                <p>
+
+                    Spatial analysis, digitization,
+                    data cleaning, geoprocessing,
+                    thematic mapping and GIS
+                    quality control.
+
+                </p>
+
+
+            </article>
+
+
+
+            <article class="service-card">
+
+
+                <div class="service-icon">
+
+                    <i
+                        class="fa-solid fa-globe"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+                    WebGIS Development
+                </h3>
+
+
+                <p>
+
+                    Interactive web maps and
+                    geospatial applications using
+                    Leaflet, JavaScript, GeoJSON
+                    and modern web technologies.
+
+                </p>
+
+
+            </article>
+
+
+
+            <article class="service-card">
+
+
+                <div class="service-icon">
+
+                    <i
+                        class="fa-solid fa-code"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+                    GIS Automation
+                </h3>
+
+
+                <p>
+
+                    Python-based geospatial workflows
+                    for processing, analysis, conversion
+                    and repetitive GIS tasks.
+
+                </p>
+
+
+            </article>
+
+
+
+            <article class="service-card">
+
+
+                <div class="service-icon">
+
+                    <i
+                        class="fa-solid fa-satellite"
+                    ></i>
+
+                </div>
+
+
+                <h3>
+                    Google Earth Engine
+                </h3>
+
+
+                <p>
+
+                    Satellite imagery analysis,
+                    vegetation monitoring,
+                    environmental analysis and
+                    time-series workflows.
+
+                </p>
+
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECTS
+====================================================== -->
+
+<section
+    id="projects"
+>
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <div class="section-number">
+                03 — PROJECTS
+            </div>
+
+
+            <h2>
+                Selected work.
+            </h2>
+
+
+            <p>
+
+                A selection of GIS, WebGIS and
+                remote sensing work demonstrating
+                practical geospatial development.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="projects-grid">
+
+
+
+            <!-- =================================================
+                 PROJECT 1 — URBANSCOPE GIS
+            ================================================== -->
+
+            <article class="project-card">
+
+
+                <div class="project-preview">
+
+
+                    <div class="project-map-label">
+
+                        Interactive WebGIS
+
+                    </div>
+
+
+                    <div class="project-center-icon">
+
+                        <i
+                            class="fa-solid fa-map"
+                        ></i>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="project-content">
+
+
+                    <div class="project-category">
+
+                        WebGIS • JavaScript
+
+                    </div>
+
+
+                    <h3>
+                        UrbanScope GIS
+                    </h3>
+
+
+                    <p>
+
+                        Administrative & Urban Land
+                        Intelligence WebGIS designed
+                        for interactive exploration of
+                        Pakistan's administrative
+                        boundaries.
+
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="project-tag">
+                            Leaflet
+                        </span>
+
+                        <span class="project-tag">
+                            JavaScript
+                        </span>
+
+                        <span class="project-tag">
+                            GeoJSON
+                        </span>
+
+                        <span class="project-tag">
+                            WebGIS
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-links">
+
+
+                        <a
+                            href="https://aurangzeb-developer.github.io/UrbanScope-GIS/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            Live Demo ↗
+
+                        </a>
+
+
+                        <a
+                            href="https://github.com/Aurangzeb-developer/UrbanScope-GIS"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            GitHub ↗
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =================================================
+                 PROJECT 2 — QGIS2WEB
+            ================================================== -->
+
+            <article class="project-card">
+
+
+                <div class="project-preview">
+
+
+                    <div class="project-map-label">
+
+                        QGIS • QGIS2WEB
+
+                    </div>
+
+
+                    <div class="project-center-icon">
+
+                        <i
+                            class="fa-solid fa-earth-americas"
+                        ></i>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="project-content">
+
+
+                    <div class="project-category">
+
+                        WebGIS • QGIS
+
+                    </div>
+
+
+                    <h3>
+                        Interactive WebGIS Map
+                    </h3>
+
+
+                    <p>
+
+                        Interactive WebGIS application
+                        created from QGIS using the
+                        QGIS2Web workflow, transforming
+                        GIS layers into a browser-based
+                        mapping experience.
+
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="project-tag">
+                            QGIS
+                        </span>
+
+                        <span class="project-tag">
+                            QGIS2Web
+                        </span>
+
+                        <span class="project-tag">
+                            WebGIS
+                        </span>
+
+                        <span class="project-tag">
+                            Interactive Map
+                        </span>
+
+                    </div>
+
+
+                    <div class="project-links">
+
+
+                        <!-- ACTUAL GITHUB REPOSITORY -->
+
+                        <a
+                            href="https://github.com/Aurangzeb-developer/qgis-qgis2web-interactive-webgis"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            GitHub ↗
+
+                        </a>
+
+
+                        <a
+                            href="#contact"
+                        >
+
+                            Discuss Project ↗
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =================================================
+                 PROJECT 3 — RICE CROP MONITORING
+            ================================================== -->
+
+            <article class="project-card">
+
+
+                <div class="project-preview">
+
+
+                    <div class="project-map-label">
+
+                        Remote Sensing
+
+                    </div>
+
+
+                    <div class="project-center-icon">
+
+                        <i
+                            class="fa-solid fa-seedling"
+                        ></i>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="project-content">
+
+
+                    <div class="project-category">
+
+                        Google Earth Engine
+
+                    </div>
+
+
+                    <h3>
+                        Rice Crop Monitoring
+                    </h3>
+
+
+                    <p>
+
+                        Phenology-based crop monitoring
+                        workflow using Sentinel-2 imagery,
+                        NDVI time series and Google
+                        Earth Engine.
+
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="project-tag">
+                            GEE
+                        </span>
+
+                        <span class="project-tag">
+                            Sentinel-2
+                        </span>
+
+                        <span class="project-tag">
+                            NDVI
+                        </span>
+
+                        <span class="project-tag">
+                            Remote Sensing
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+
+            <!-- =================================================
+                 PROJECT 4 — GIS SPATIAL ANALYSIS
+            ================================================== -->
+
+            <article class="project-card">
+
+
+                <div class="project-preview">
+
+
+                    <div class="project-map-label">
+
+                        Spatial Analysis
+
+                    </div>
+
+
+                    <div class="project-center-icon">
+
+                        <i
+                            class="fa-solid fa-chart-area"
+                        ></i>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="project-content">
+
+
+                    <div class="project-category">
+
+                        GIS • Spatial Analysis
+
+                    </div>
+
+
+                    <h3>
+                        GIS Spatial Analysis
+                    </h3>
+
+
+                    <p>
+
+                        GIS workflows involving spatial
+                        datasets, administrative boundaries,
+                        thematic mapping, data preparation
+                        and quality control.
+
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="project-tag">
+                            ArcGIS Pro
+                        </span>
+
+                        <span class="project-tag">
+                            QGIS
+                        </span>
+
+                        <span class="project-tag">
+                            Spatial Analysis
+                        </span>
+
+                        <span class="project-tag">
+                            QA/QC
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SKILLS
+====================================================== -->
+
+<section
+    id="skills"
+    class="skills-section"
+>
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <div class="section-number">
+                04 — SKILLS
+            </div>
+
+
+            <h2>
+                Technical toolkit.
+            </h2>
+
+
+            <p>
+
+                Tools and technologies I use for
+                spatial analysis, remote sensing,
+                WebGIS and geospatial development.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="skills-grid">
+
+
+            <div class="skill-group">
+
+
+                <h3>
+                    GIS & Mapping
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span class="skill">
+                        ArcGIS Pro
+                    </span>
+
+                    <span class="skill">
+                        QGIS
+                    </span>
+
+                    <span class="skill">
+                        ArcMap
+                    </span>
+
+                    <span class="skill">
+                        Global Mapper
+                    </span>
+
+                    <span class="skill">
+                        Mapbox
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skill-group">
+
+
+                <h3>
+                    Remote Sensing
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span class="skill">
+                        Google Earth Engine
+                    </span>
+
+                    <span class="skill">
+                        Sentinel-2
+                    </span>
+
+                    <span class="skill">
+                        Landsat
+                    </span>
+
+                    <span class="skill">
+                        NDVI
+                    </span>
+
+                    <span class="skill">
+                        LST
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skill-group">
+
+
+                <h3>
+                    Web Development
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span class="skill">
+                        HTML
+                    </span>
+
+                    <span class="skill">
+                        CSS
+                    </span>
+
+                    <span class="skill">
+                        JavaScript
+                    </span>
+
+                    <span class="skill">
+                        Leaflet
+                    </span>
+
+                    <span class="skill">
+                        GeoJSON
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skill-group">
+
+
+                <h3>
+                    Python & Spatial Data
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span class="skill">
+                        Python
+                    </span>
+
+                    <span class="skill">
+                        GeoPandas
+                    </span>
+
+                    <span class="skill">
+                        Rasterio
+                    </span>
+
+                    <span class="skill">
+                        PostGIS
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skill-group">
+
+
+                <h3>
+                    Spatial Analysis
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span class="skill">
+                        Land Cover
+                    </span>
+
+                    <span class="skill">
+                        Change Detection
+                    </span>
+
+                    <span class="skill">
+                        Agricultural Monitoring
+                    </span>
+
+                    <span class="skill">
+                        Spatial Analysis
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="skill-group">
+
+
+                <h3>
+                    Data & Automation
+                </h3>
+
+
+                <div class="skill-list">
+
+                    <span class="skill">
+                        Python Automation
+                    </span>
+
+                    <span class="skill">
+                        Data Cleaning
+                    </span>
+
+                    <span class="skill">
+                        GIS QA/QC
+                    </span>
+
+                    <span class="skill">
+                        Excel
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+====================================================== -->
+
+<section
+    id="contact"
+>
+
+    <div class="container">
+
+
+        <div class="contact-box">
+
+
+            <div class="contact-content">
+
+
+                <div class="section-number">
+                    05 — CONTACT
+                </div>
+
+
+                <h2>
+
+                    Have a GIS project
+                    in mind?
+
+                </h2>
+
+
+                <p>
+
+                    Let's discuss your spatial data,
+                    WebGIS or remote sensing requirements
+                    and turn them into a practical solution.
+
+                </p>
+
+
 
                 <div class="contact-buttons">
 
-                    <!-- WhatsApp -->
+
+                    <!-- WHATSAPP -->
 
                     <a
                         href="https://wa.me/923034161682"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="contact-btn whatsapp-btn">
+                        class="contact-btn whatsapp-btn"
+                    >
+
+                        <i
+                            class="fa-brands fa-whatsapp"
+                        ></i>
 
                         WhatsApp Me
 
                     </a>
 
 
-                    <!-- Fiverr -->
+
+                    <!-- FIVERR -->
 
                     <a
                         href="https://www.fiverr.com/lahoretech?public_mode=true"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="contact-btn">
+                        class="contact-btn fiverr-btn"
+                    >
 
-                        Fiverr
+                        <i
+                            class="fa-solid fa-store"
+                        ></i>
+
+                        Hire Me on Fiverr
 
                     </a>
 
 
-                    <!-- Upwork -->
+
+                    <!-- UPWORK -->
 
                     <a
                         href="https://www.upwork.com/freelancers/~01bcda2dbeab7b3bd9?viewMode=1"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="contact-btn">
+                        class="contact-btn upwork-btn"
+                    >
 
-                        Upwork
+                        <i
+                            class="fa-solid fa-briefcase"
+                        ></i>
+
+                        Hire Me on Upwork
 
                     </a>
 
 
-                    <!-- Freelancer -->
+
+                    <!-- FREELANCER -->
 
                     <a
                         href="https://www.freelancer.com/u/zaibrehmat11"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="contact-btn">
+                        class="contact-btn freelancer-btn"
+                    >
 
-                        Freelancer.com
+                        <i
+                            class="fa-solid fa-user-tie"
+                        ></i>
+
+                        Hire Me on Freelancer
 
                     </a>
 
 
-                    <!-- LinkedIn -->
+
+                    <!-- LINKEDIN -->
 
                     <a
                         href="https://www.linkedin.com/in/aurangzeb-gis-expert/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="contact-btn">
+                        class="contact-btn linkedin-btn"
+                    >
+
+                        <i
+                            class="fa-brands fa-linkedin-in"
+                        ></i>
 
                         LinkedIn
 
                     </a>
 
+
                 </div>
+
 
             </div>
 
-        </section>
-
-    </main>
-
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer>
-
-        <div class="container footer-container">
-
-            <p>
-                © 2026 Aurangzeb Rehmani. All rights reserved.
-            </p>
-
-            <p>
-                GIS • WebGIS • Spatial Solutions
-            </p>
 
         </div>
 
-    </footer>
+    </div>
+
+</section>
 
 
-    <script src="script.js"></script>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <div class="container footer-inner">
+
+
+        <span>
+
+            © 2026 Aurangzeb Rehmani.
+            All rights reserved.
+
+        </span>
+
+
+        <span>
+
+            GIS • WebGIS • Remote Sensing
+
+        </span>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       NAVBAR SCROLL
+    ====================================================== */
+
+    const navbar =
+        document.getElementById("navbar");
+
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            if (window.scrollY > 25) {
+
+                navbar.classList.add(
+                    "scrolled"
+                );
+
+            } else {
+
+                navbar.classList.remove(
+                    "scrolled"
+                );
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       SCROLL PROGRESS
+    ====================================================== */
+
+    const progress =
+        document.getElementById(
+            "scrollProgress"
+        );
+
+
+    window.addEventListener(
+        "scroll",
+        () => {
+
+            const scrollTop =
+                window.scrollY;
+
+
+            const documentHeight =
+                document.documentElement
+                    .scrollHeight
+                -
+                window.innerHeight;
+
+
+            const percentage =
+                documentHeight > 0
+                    ?
+                    (
+                        scrollTop /
+                        documentHeight
+                    ) * 100
+                    :
+                    0;
+
+
+            progress.style.width =
+                percentage + "%";
+
+        }
+    );
+
+
+
+    /* =====================================================
+       ACTIVE NAVIGATION
+    ====================================================== */
+
+    const sections =
+        document.querySelectorAll(
+            "section[id]"
+        );
+
+
+    const navLinks =
+        document.querySelectorAll(
+            ".nav-links a[href^='#']"
+        );
+
+
+    const observer =
+        new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(
+                    (entry) => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            navLinks.forEach(
+                                (link) => {
+
+                                    link.classList
+                                        .remove(
+                                            "active"
+                                        );
+
+                                }
+                            );
+
+
+                            const activeLink =
+                                document.querySelector(
+                                    `.nav-links a[href="#${entry.target.id}"]`
+                                );
+
+
+                            if (activeLink) {
+
+                                activeLink.classList
+                                    .add(
+                                        "active"
+                                    );
+
+                            }
+
+                        }
+
+                    }
+                );
+
+            },
+
+            {
+                rootMargin:
+                    "-35% 0px -55% 0px"
+            }
+
+        );
+
+
+    sections.forEach(
+        (section) => {
+
+            observer.observe(section);
+
+        }
+    );
+
+
+
+    /* =====================================================
+       PROJECT CARD INTERACTION
+    ====================================================== */
+
+    const projectCards =
+        document.querySelectorAll(
+            ".project-card"
+        );
+
+
+    projectCards.forEach(
+        (card) => {
+
+
+            card.addEventListener(
+                "mousemove",
+                (event) => {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+
+                    const x =
+                        (
+                            event.clientX -
+                            rect.left
+                        )
+                        /
+                        rect.width
+                        -
+                        0.5;
+
+
+                    const y =
+                        (
+                            event.clientY -
+                            rect.top
+                        )
+                        /
+                        rect.height
+                        -
+                        0.5;
+
+
+                    card.style.transform =
+                        `
+                        perspective(1000px)
+                        rotateX(${y * -1.5}deg)
+                        rotateY(${x * 1.5}deg)
+                        translateY(-8px)
+                        `;
+
+                }
+            );
+
+
+            card.addEventListener(
+                "mouseleave",
+                () => {
+
+                    card.style.transform =
+                        "";
+
+                }
+            );
+
+        }
+    );
+
+
+
+    /* =====================================================
+       SOCIAL ICON INTERACTION
+    ====================================================== */
+
+    const socialIcons =
+        document.querySelectorAll(
+            ".social-icon"
+        );
+
+
+    socialIcons.forEach(
+        (icon) => {
+
+
+            icon.addEventListener(
+                "mousemove",
+                (event) => {
+
+                    const rect =
+                        icon.getBoundingClientRect();
+
+
+                    const x =
+                        event.clientX -
+                        (
+                            rect.left +
+                            rect.width / 2
+                        );
+
+
+                    const y =
+                        event.clientY -
+                        (
+                            rect.top +
+                            rect.height / 2
+                        );
+
+
+                    icon.style.transform =
+                        `
+                        translate(
+                            ${x * 0.12}px,
+                            ${y * 0.12}px
+                        )
+                        scale(1.08)
+                        `;
+
+                }
+            );
+
+
+            icon.addEventListener(
+                "mouseleave",
+                () => {
+
+                    icon.style.transform =
+                        "";
+
+                }
+            );
+
+        }
+    );
+
+
+</script>
+
 
 </body>
 
