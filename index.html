@@ -2,2715 +2,1990 @@
 <html lang="en">
 
 <head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="description"
+    content="Aurangzeb Rehmani — GIS & WebGIS Developer with 7+ years of professional experience in GIS, remote sensing, spatial analysis, WebGIS development, Python automation and Google Earth Engine."
+>
+
+<meta
+    name="keywords"
+    content="GIS Developer, WebGIS Developer, GIS Analyst, Remote Sensing, ArcGIS, QGIS, Google Earth Engine, Python GIS"
+>
+
+<meta name="author" content="Aurangzeb Rehmani">
+
+<title>Aurangzeb Rehmani | GIS & WebGIS Developer</title>
+
+<!-- Font Awesome -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f4f8fb;
+    color: #172333;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+:root {
+    --bg: #f4f8fb;
+    --soft: #edf4f8;
+    --white: #ffffff;
+    --text: #172333;
+    --dark: #0f1c2b;
+    --muted: #617083;
+    --border: #dfe8ef;
+    --accent: #0c9f91;
+    --accent-dark: #08796f;
+    --accent-light: #e6f7f4;
+    --blue: #2778c8;
+
+    --shadow:
+        0 12px 40px rgba(24,54,80,.08);
+
+    --shadow-hover:
+        0 22px 55px rgba(24,54,80,.13);
+
+    --max: 1180px;
+}
+
+.container {
+    width: min(var(--max), calc(100% - 60px));
+    margin: auto;
+}
+
+section {
+    padding: 110px 0;
+    scroll-margin-top: 85px;
+}
+
+
+/* =========================================================
+   SCROLL PROGRESS
+========================================================= */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 9999;
+}
 
-    <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+/* =========================================================
+   NAVBAR
+========================================================= */
 
-    <meta
-        name="description"
-        content="Aurangzeb Rehmani — GIS & WebGIS Developer with 7+ years of professional experience in GIS, remote sensing, spatial analysis, WebGIS development, Python automation and Google Earth Engine."
-    >
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
 
-    <meta
-        name="keywords"
-        content="GIS Developer, WebGIS Developer, GIS Analyst, Remote Sensing, ArcGIS, QGIS, Google Earth Engine, Python GIS"
-    >
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(16px);
 
-    <meta
-        name="author"
-        content="Aurangzeb Rehmani"
-    >
+    border-bottom: 1px solid transparent;
 
-    <title>
-        Aurangzeb Rehmani | GIS & WebGIS Developer
-    </title>
+    z-index: 5000;
 
+    transition: .3s ease;
+}
 
-    <!-- =====================================================
-         FONT AWESOME
-    ====================================================== -->
+.navbar.scrolled {
+    border-bottom-color: var(--border);
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+}
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+.nav-inner {
+    height: 100%;
 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-    <!-- =====================================================
-         STYLES
-    ====================================================== -->
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    color: var(--dark);
+}
 
-    <style>
+.logo span {
+    color: var(--accent);
+}
 
-        /* =====================================================
-           RESET
-        ====================================================== */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 29px;
+}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.nav-links a {
+    position: relative;
 
+    color: #5d6b7b;
 
-        html {
-            scroll-behavior: smooth;
-        }
+    font-size: 14px;
+    font-weight: 650;
 
+    transition: .25s ease;
+}
 
-        body {
+.nav-links a:not(.hire-nav)::after {
+    content: "";
 
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Arial,
-                sans-serif;
+    position: absolute;
+    left: 0;
+    bottom: -9px;
 
-            background: #f4f8fb;
+    width: 0;
+    height: 2px;
 
-            color: #172333;
+    background: var(--accent);
 
-            line-height: 1.75;
+    transition: .25s ease;
+}
 
-            overflow-x: hidden;
-        }
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent-dark);
+}
 
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
 
+/* =========================================================
+   HIRE ME
+========================================================= */
 
-        :root {
+.hire-nav {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
 
-            --background: #f4f8fb;
+    gap: 8px;
 
-            --background-soft: #edf4f8;
+    padding: 11px 19px;
 
-            --white: #ffffff;
+    border-radius: 8px;
 
-            --text: #172333;
+    background: var(--accent);
+    border: 1px solid var(--accent);
 
-            --text-dark: #0f1c2b;
+    color: white !important;
 
-            --muted: #617083;
+    font-weight: 750 !important;
 
-            --border: #dfe8ef;
+    box-shadow:
+        0 7px 20px rgba(12,159,145,.17);
 
-            --accent: #0c9f91;
+    transition: .3s ease !important;
+}
 
-            --accent-dark: #08796f;
+.hire-nav:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
 
-            --accent-light: #e6f7f4;
+    transform: translateY(-2px);
 
-            --blue: #2778c8;
+    box-shadow:
+        0 12px 28px rgba(12,159,145,.22);
+}
 
-            --shadow:
-                0 12px 40px rgba(24, 54, 80, 0.08);
 
-            --shadow-hover:
-                0 22px 55px rgba(24, 54, 80, 0.13);
+/* =========================================================
+   MOBILE MENU BUTTON
+========================================================= */
 
-            --max-width: 1180px;
-        }
+.mobile-menu-btn {
+    display: none;
 
+    width: 44px;
+    height: 44px;
 
-        .container {
+    align-items: center;
+    justify-content: center;
 
-            width:
-                min(
-                    var(--max-width),
-                    calc(100% - 60px)
-                );
+    border: 1px solid var(--border);
+    border-radius: 8px;
 
-            margin: 0 auto;
-        }
+    background: white;
+    color: var(--dark);
 
+    font-size: 19px;
 
-        section {
+    cursor: pointer;
 
-            padding: 115px 0;
+    transition: .25s ease;
+}
 
-            scroll-margin-top: 85px;
-        }
+.mobile-menu-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
 
 
-        /* =====================================================
-           SCROLL PROGRESS
-        ====================================================== */
+/* =========================================================
+   MOBILE MENU
+========================================================= */
 
-        .scroll-progress {
+.mobile-menu {
+    display: none;
 
-            position: fixed;
+    position: fixed;
 
-            top: 0;
-            left: 0;
+    top: 76px;
+    left: 16px;
+    right: 16px;
 
-            width: 0;
+    padding: 14px;
 
-            height: 3px;
+    background: rgba(255,255,255,.98);
 
-            background: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 
-            z-index: 5000;
-        }
+    box-shadow:
+        0 20px 50px rgba(24,54,80,.15);
 
+    z-index: 4900;
+}
 
-        /* =====================================================
-           NAVBAR
-        ====================================================== */
+.mobile-menu.open {
+    display: block;
+}
 
-        .navbar {
+.mobile-menu a {
+    display: flex;
 
-            position: fixed;
+    align-items: center;
+    justify-content: space-between;
 
-            top: 0;
-            left: 0;
-            right: 0;
+    padding: 13px 14px;
 
-            height: 76px;
+    border-radius: 8px;
 
-            background:
-                rgba(255,255,255,0.93);
+    color: #526174;
 
-            backdrop-filter:
-                blur(18px);
+    font-size: 15px;
+    font-weight: 650;
 
-            border-bottom:
-                1px solid transparent;
+    transition: .2s ease;
+}
 
-            z-index: 2000;
+.mobile-menu a:hover {
+    color: var(--accent-dark);
+    background: var(--accent-light);
+}
 
-            transition: .3s ease;
-        }
+.mobile-menu .mobile-hire {
+    margin-top: 7px;
 
+    justify-content: center;
 
-        .navbar.scrolled {
+    background: var(--accent);
+    color: white;
+}
 
-            border-bottom-color:
-                var(--border);
+.mobile-menu .mobile-hire:hover {
+    background: var(--accent-dark);
+    color: white;
+}
 
-            box-shadow:
-                0 5px 25px
-                rgba(0,0,0,.04);
-        }
 
+/* =========================================================
+   CONNECT / SOCIAL RAIL
+========================================================= */
 
-        .nav-inner {
+.connect-rail {
+    position: fixed;
 
-            height: 100%;
+    left: 24px;
+    bottom: 28px;
 
-            display: flex;
+    z-index: 3000;
 
-            align-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-            justify-content: space-between;
-        }
+.connect-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
 
+    margin-bottom: 15px;
 
-        .logo {
+    color: #8493a4;
 
-            font-size: 21px;
+    font-size: 10px;
+    font-weight: 750;
 
-            font-weight: 800;
+    letter-spacing: 3px;
+}
 
-            color:
-                var(--text-dark);
+.social-icon {
+    position: relative;
 
-            letter-spacing: -.6px;
-        }
+    width: 42px;
+    height: 42px;
 
+    margin: 5px 0;
 
-        .logo span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-            color:
-                var(--accent);
-        }
+    border: 1px solid #d8e3ea;
+    border-radius: 50%;
 
+    background: rgba(255,255,255,.98);
 
-        .nav-links {
+    color: #68788a;
 
-            display: flex;
+    box-shadow:
+        0 5px 18px rgba(24,54,80,.08);
 
-            align-items: center;
+    transition: .3s ease;
+}
 
-            gap: 29px;
-        }
+.social-icon:hover {
+    color: var(--accent);
 
+    border-color: var(--accent);
 
-        .nav-links a {
+    transform:
+        translateX(6px)
+        scale(1.08);
 
-            position: relative;
+    box-shadow:
+        0 10px 25px rgba(12,159,145,.18);
+}
 
-            color:
-                #5d6b7b;
 
-            font-size: 14px;
+/* WHATSAPP */
 
-            font-weight: 600;
+.whatsapp-social:hover {
+    color: #25d366;
+    border-color: #25d366;
 
-            transition: .25s ease;
-        }
+    box-shadow:
+        0 10px 25px rgba(37,211,102,.18);
+}
 
+.social-tooltip {
+    position: absolute;
 
-        .nav-links a:not(.hire-nav)::after {
+    left: 54px;
+    top: 50%;
 
-            content: "";
+    transform:
+        translateY(-50%)
+        translateX(-8px);
 
-            position: absolute;
+    white-space: nowrap;
 
-            left: 0;
+    padding: 8px 12px;
 
-            bottom: -9px;
+    border-radius: 7px;
 
-            width: 0;
+    background: var(--dark);
+    color: white;
 
-            height: 2px;
+    font-size: 12px;
+    font-weight: 600;
 
-            background:
-                var(--accent);
+    opacity: 0;
+    pointer-events: none;
 
-            transition: .25s ease;
-        }
+    transition: .25s ease;
+}
 
+.social-icon:hover .social-tooltip {
+    opacity: 1;
 
-        .nav-links a:hover,
-        .nav-links a.active {
+    transform:
+        translateY(-50%)
+        translateX(0);
+}
 
-            color:
-                var(--accent-dark);
-        }
+.connect-line {
+    width: 1px;
+    height: 42px;
 
+    margin-top: 9px;
 
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
+    background: #ccd8e1;
+}
 
-            width: 100%;
-        }
 
+/* =========================================================
+   HERO
+========================================================= */
 
-        /* =====================================================
-           HIRE ME BUTTON
-        ====================================================== */
+.hero {
+    min-height: 100vh;
 
-        .hire-nav {
+    display: flex;
+    align-items: center;
 
-            display:
-                inline-flex !important;
+    padding-top: 120px;
 
-            align-items:
-                center;
+    position: relative;
+    overflow: hidden;
+}
 
-            justify-content:
-                center;
+.hero::before {
+    content: "";
 
-            gap:
-                8px;
+    position: absolute;
 
-            padding:
-                10px 18px;
+    width: 520px;
+    height: 520px;
 
-            border-radius:
-                7px;
+    border-radius: 50%;
 
-            background:
-                var(--accent);
+    background: rgba(12,159,145,.07);
 
-            color:
-                #ffffff !important;
+    filter: blur(75px);
 
-            border:
-                1px solid
-                var(--accent);
+    right: -120px;
+    top: 10%;
+}
 
-            font-weight:
-                750 !important;
+.hero::after {
+    content: "";
 
-            box-shadow:
-                0 6px 18px
-                rgba(12,159,145,.16);
+    position: absolute;
 
-            transition:
-                .3s ease !important;
-        }
+    width: 350px;
+    height: 350px;
 
+    border-radius: 50%;
 
-        .hire-nav:hover {
+    background: rgba(39,120,200,.05);
 
-            background:
-                var(--accent-dark);
+    filter: blur(70px);
 
-            border-color:
-                var(--accent-dark);
+    left: 10%;
+    bottom: -120px;
+}
 
-            transform:
-                translateY(-2px);
+.hero-grid {
+    position: relative;
+    z-index: 2;
 
-            box-shadow:
-                0 10px 25px
-                rgba(12,159,145,.22);
-        }
+    display: grid;
 
+    grid-template-columns:
+        1.1fr .9fr;
 
-        /* =====================================================
-           CONNECT RAIL
-        ====================================================== */
+    gap: 60px;
 
-        .connect-rail {
+    align-items: center;
+}
 
-            position: fixed;
+.eyebrow {
+    display: inline-flex;
 
-            left: 25px;
+    margin-bottom: 20px;
 
-            bottom: 30px;
+    color: var(--accent-dark);
 
-            z-index: 1800;
+    font-size: 13px;
+    font-weight: 800;
 
-            display: flex;
+    letter-spacing: 2px;
+}
 
-            flex-direction: column;
+.hero h1 {
+    color: var(--dark);
 
-            align-items: center;
-        }
+    font-size:
+        clamp(50px, 7vw, 82px);
 
+    line-height: 1.03;
 
-        .connect-label {
+    letter-spacing: -3px;
+}
 
-            writing-mode:
-                vertical-rl;
+.hero h1 .webgis {
+    color: var(--accent);
+}
 
-            transform:
-                rotate(180deg);
+.hero-description {
+    max-width: 690px;
 
-            font-size:
-                10px;
+    margin: 28px 0 31px;
 
-            letter-spacing:
-                3px;
+    color: var(--muted);
 
-            font-weight:
-                700;
+    font-size: 18px;
+    line-height: 1.8;
+}
 
-            color:
-                #8a98a8;
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
 
-            margin-bottom:
-                17px;
-        }
+    gap: 13px;
+}
 
+.btn {
+    display: inline-flex;
 
-        .social-icon {
+    align-items: center;
+    justify-content: center;
 
-            position: relative;
+    gap: 10px;
 
-            width:
-                42px;
+    padding: 14px 22px;
 
-            height:
-                42px;
+    border-radius: 8px;
 
-            margin:
-                5px 0;
+    font-size: 14px;
+    font-weight: 750;
 
-            display:
-                flex;
+    transition: .3s ease;
+}
 
-            align-items:
-                center;
+.btn-primary {
+    color: white;
 
-            justify-content:
-                center;
+    background: var(--accent);
 
-            border:
-                1px solid
-                #d8e3ea;
+    border: 1px solid var(--accent);
+}
 
-            border-radius:
-                50%;
+.btn-primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
 
-            background:
-                rgba(255,255,255,.97);
+    transform: translateY(-3px);
 
-            color:
-                #667687;
+    box-shadow:
+        0 13px 30px rgba(12,159,145,.20);
+}
 
-            box-shadow:
-                0 5px 18px
-                rgba(24,54,80,.08);
+.btn-outline {
+    color: var(--dark);
 
-            transition:
-                transform .3s ease,
-                color .3s ease,
-                border-color .3s ease,
-                box-shadow .3s ease;
-        }
+    background: white;
 
+    border: 1px solid var(--border);
+}
 
-        .social-icon:hover {
+.btn-outline:hover {
+    color: var(--accent-dark);
+    border-color: var(--accent);
 
-            color:
-                var(--accent);
+    transform: translateY(-3px);
 
-            border-color:
-                var(--accent);
+    box-shadow: var(--shadow);
+}
 
-            transform:
-                translateX(6px)
-                scale(1.08);
 
-            box-shadow:
-                0 10px 25px
-                rgba(12,159,145,.18);
-        }
+/* =========================================================
+   TECHNOLOGY CHIPS
+========================================================= */
 
+.tech-line {
+    display: flex;
+    flex-wrap: wrap;
 
-        .social-tooltip {
+    gap: 9px;
 
-            position:
-                absolute;
+    margin-top: 35px;
+}
 
-            left:
-                53px;
+.tech-chip {
+    padding: 7px 12px;
 
-            top:
-                50%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
 
-            transform:
-                translateY(-50%)
-                translateX(-8px);
+    background: rgba(255,255,255,.8);
 
-            white-space:
-                nowrap;
+    color: #657486;
 
-            padding:
-                8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
 
-            border-radius:
-                7px;
 
-            background:
-                var(--text-dark);
+/* =========================================================
+   HERO VISUAL
+========================================================= */
 
-            color:
-                white;
+.hero-visual {
+    min-height: 460px;
 
-            font-size:
-                12px;
+    display: flex;
 
-            font-weight:
-                600;
+    align-items: center;
+    justify-content: center;
+}
 
-            opacity:
-                0;
+.map-orbit {
+    position: relative;
 
-            pointer-events:
-                none;
+    width: min(430px, 90vw);
+    height: min(430px, 90vw);
 
-            transition:
-                .25s ease;
-        }
+    border: 1px solid rgba(12,159,145,.20);
 
+    border-radius: 50%;
+}
 
-        .social-icon:hover
-        .social-tooltip {
+.map-orbit::before {
+    content: "";
 
-            opacity:
-                1;
+    position: absolute;
 
-            transform:
-                translateY(-50%)
-                translateX(0);
-        }
+    width: 82%;
+    height: 82%;
 
+    left: 9%;
+    top: 9%;
 
-        .connect-line {
+    border: 1px dashed rgba(39,120,200,.20);
 
-            width:
-                1px;
+    border-radius: 50%;
+}
 
-            height:
-                45px;
+.map-orbit::after {
+    content: "";
 
-            background:
-                #ccd8e1;
+    position: absolute;
 
-            margin-top:
-                10px;
-        }
+    width: 62%;
+    height: 62%;
 
+    left: 19%;
+    top: 19%;
 
-        /* =====================================================
-           FLOATING WHATSAPP BUTTON
-        ====================================================== */
+    border: 1px solid rgba(12,159,145,.18);
 
-        .whatsapp-float {
+    border-radius: 50%;
+}
 
-            position:
-                fixed;
+.map-core {
+    position: absolute;
 
-            right:
-                28px;
+    left: 50%;
+    top: 50%;
 
-            bottom:
-                28px;
+    transform: translate(-50%,-50%);
 
-            z-index:
-                1900;
+    width: 210px;
+    height: 210px;
 
-            display:
-                inline-flex;
+    display: flex;
+    flex-direction: column;
 
-            align-items:
-                center;
+    align-items: center;
+    justify-content: center;
 
-            gap:
-                10px;
+    text-align: center;
 
-            padding:
-                13px 18px;
+    border-radius: 50%;
 
-            border-radius:
-                50px;
+    background: rgba(255,255,255,.95);
 
-            background:
-                #25d366;
+    border: 1px solid rgba(12,159,145,.20);
 
-            color:
-                #ffffff;
+    box-shadow:
+        0 20px 50px rgba(24,54,80,.10);
 
-            font-size:
-                13px;
+    z-index: 4;
+}
 
-            font-weight:
-                750;
+.map-core i {
+    color: var(--accent);
 
-            box-shadow:
-                0 10px 30px
-                rgba(37,211,102,.25);
+    font-size: 40px;
 
-            transition:
-                .3s ease;
-        }
+    margin-bottom: 12px;
+}
 
+.map-core strong {
+    color: var(--dark);
 
-        .whatsapp-float i {
+    font-size: 17px;
+}
 
-            font-size:
-                19px;
-        }
+.map-core small {
+    margin-top: 5px;
 
+    color: #718095;
 
-        .whatsapp-float:hover {
+    font-size: 12px;
+}
 
-            transform:
-                translateY(-4px);
+.map-point {
+    position: absolute;
 
-            background:
-                #1fbd5a;
+    width: 13px;
+    height: 13px;
 
-            box-shadow:
-                0 15px 35px
-                rgba(37,211,102,.32);
-        }
+    border-radius: 50%;
 
+    background: var(--accent);
 
-        /* =====================================================
-           HERO
-        ====================================================== */
+    box-shadow:
+        0 0 0 7px rgba(12,159,145,.10);
 
-        .hero {
+    z-index: 5;
+}
 
-            min-height:
-                100vh;
+.point-1 {
+    top: 13%;
+    left: 50%;
+}
 
-            display:
-                flex;
+.point-2 {
+    top: 50%;
+    right: 8%;
+}
 
-            align-items:
-                center;
+.point-3 {
+    bottom: 14%;
+    left: 30%;
+}
 
-            padding-top:
-                110px;
+.point-4 {
+    top: 29%;
+    left: 3%;
+}
 
-            position:
-                relative;
 
-            overflow:
-                hidden;
-        }
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
 
+.section-heading {
+    margin-bottom: 55px;
+}
 
-        .hero::before {
+.section-number {
+    margin-bottom: 12px;
 
-            content:
-                "";
+    color: var(--accent-dark);
 
-            position:
-                absolute;
+    font-size: 12px;
+    font-weight: 800;
 
-            width:
-                520px;
+    letter-spacing: 2.5px;
+}
 
-            height:
-                520px;
+.section-heading h2 {
+    color: var(--dark);
 
-            border-radius:
-                50%;
+    font-size:
+        clamp(35px,5vw,52px);
 
-            background:
-                rgba(12,159,145,.07);
+    line-height: 1.15;
 
-            filter:
-                blur(70px);
+    letter-spacing: -1.5px;
+}
 
-            top:
-                8%;
+.section-heading p {
+    max-width: 720px;
 
-            right:
-                -120px;
+    margin-top: 17px;
 
-            pointer-events:
-                none;
-        }
+    color: var(--muted);
 
+    font-size: 16px;
+}
 
-        .hero::after {
 
-            content:
-                "";
+/* =========================================================
+   ABOUT
+========================================================= */
 
-            position:
-                absolute;
+.about-grid {
+    display: grid;
 
-            width:
-                350px;
+    grid-template-columns:
+        1.08fr .92fr;
 
-            height:
-                350px;
+    gap: 75px;
 
-            border-radius:
-                50%;
+    align-items: center;
+}
 
-            background:
-                rgba(39,120,200,.055);
+.about-text p {
+    margin-bottom: 21px;
 
-            filter:
-                blur(70px);
+    color: var(--muted);
 
-            bottom:
-                -100px;
+    font-size: 16px;
+}
 
-            left:
-                15%;
+.about-text strong {
+    color: var(--dark);
+}
 
-            pointer-events:
-                none;
-        }
+.about-stats {
+    display: grid;
 
+    grid-template-columns:
+        repeat(2,1fr);
 
-        .hero-grid {
+    gap: 17px;
+}
 
-            display:
-                grid;
+.stat-card {
+    padding: 31px;
 
-            grid-template-columns:
-                1.1fr .9fr;
+    background: white;
 
-            gap:
-                75px;
+    border: 1px solid var(--border);
 
-            align-items:
-                center;
+    border-radius: 11px;
 
-            position:
-                relative;
+    box-shadow: var(--shadow);
 
-            z-index:
-                2;
-        }
+    transition: .3s ease;
+}
 
+.stat-card:hover {
+    transform: translateY(-6px);
 
-        /* =====================================================
-           HERO EYEBROW
-        ====================================================== */
+    border-color:
+        rgba(12,159,145,.35);
 
-        .eyebrow {
+    box-shadow: var(--shadow-hover);
+}
 
-            display:
-                inline-flex;
+.stat-card strong {
+    display: block;
 
-            align-items:
-                center;
+    margin-bottom: 6px;
 
-            color:
-                var(--accent-dark);
+    color: var(--accent);
 
-            font-size:
-                13px;
+    font-size: 32px;
 
-            font-weight:
-                800;
+    line-height: 1.2;
+}
 
-            letter-spacing:
-                2px;
+.stat-card span {
+    color: var(--muted);
 
-            margin-bottom:
-                21px;
+    font-size: 13px;
+    font-weight: 600;
+}
 
-            text-transform:
-                uppercase;
-        }
 
+/* =========================================================
+   SERVICES
+========================================================= */
 
-        /*
-           No dash before the eyebrow.
-        */
+.services-section {
+    background: var(--soft);
+}
 
+.services-grid {
+    display: grid;
 
-        /* =====================================================
-           HERO TITLE
-        ====================================================== */
+    grid-template-columns:
+        repeat(4,1fr);
 
-        .hero h1 {
+    gap: 18px;
+}
 
-            font-size:
-                clamp(50px, 7vw, 82px);
+.service-card {
+    padding: 31px 27px;
 
-            line-height:
-                1.03;
+    background: white;
 
-            letter-spacing:
-                -3px;
+    border: 1px solid var(--border);
 
-            color:
-                var(--text-dark);
+    border-radius: 11px;
 
-            max-width:
-                850px;
-        }
+    box-shadow:
+        0 7px 28px rgba(24,54,80,.055);
 
+    transition: .35s ease;
+}
 
-        /*
-           IMPORTANT:
-           The ampersand is completely normal.
-           No box.
-           No border.
-           No background.
-           No highlight.
-        */
+.service-card:hover {
+    transform: translateY(-8px);
 
+    border-color:
+        rgba(12,159,145,.32);
 
-        .hero h1 .webgis {
+    box-shadow: var(--shadow-hover);
+}
 
-            color:
-                var(--accent);
-        }
+.service-icon {
+    width: 48px;
+    height: 48px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        .hero-description {
+    margin-bottom: 22px;
 
-            max-width:
-                690px;
+    border-radius: 9px;
 
-            margin-top:
-                28px;
+    background: var(--accent-light);
 
-            margin-bottom:
-                31px;
+    color: var(--accent-dark);
 
-            color:
-                var(--muted);
+    font-size: 20px;
+}
 
-            font-size:
-                18px;
+.service-card h3 {
+    margin-bottom: 11px;
 
-            line-height:
-                1.8;
-        }
+    color: var(--dark);
 
+    font-size: 18px;
+}
 
-        /* =====================================================
-           HERO BUTTONS
-        ====================================================== */
+.service-card p {
+    color: var(--muted);
 
-        .hero-buttons {
+    font-size: 14px;
+    line-height: 1.75;
+}
 
-            display:
-                flex;
 
-            flex-wrap:
-                wrap;
+/* =========================================================
+   PROJECTS
+========================================================= */
 
-            gap:
-                13px;
-        }
+.projects-grid {
+    display: grid;
 
+    grid-template-columns:
+        repeat(2,1fr);
 
-        .btn {
+    gap: 23px;
+}
 
-            display:
-                inline-flex;
+.project-card {
+    overflow: hidden;
 
-            align-items:
-                center;
+    background: white;
 
-            justify-content:
-                center;
+    border: 1px solid var(--border);
 
-            gap:
-                10px;
+    border-radius: 13px;
 
-            padding:
-                14px 22px;
+    box-shadow: var(--shadow);
 
-            border-radius:
-                8px;
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
 
-            font-size:
-                14px;
+.project-card:hover {
+    transform: translateY(-8px);
 
-            font-weight:
-                750;
+    border-color:
+        rgba(12,159,145,.35);
 
-            transition:
-                .3s ease;
+    box-shadow: var(--shadow-hover);
+}
 
-            cursor:
-                pointer;
-        }
+.project-preview {
+    height: 235px;
 
+    position: relative;
+    overflow: hidden;
 
-        .btn-primary {
+    background:
+        linear-gradient(
+            135deg,
+            #e8f5f3,
+            #edf5fb
+        );
+}
 
-            color:
-                white;
+.project-preview::before {
+    content: "";
 
-            background:
-                var(--accent);
+    position: absolute;
 
-            border:
-                1px solid
-                var(--accent);
-        }
+    inset: 0;
 
+    background-image:
+        linear-gradient(
+            rgba(12,159,145,.09) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(12,159,145,.09) 1px,
+            transparent 1px
+        );
 
-        .btn-primary:hover {
+    background-size: 35px 35px;
 
-            background:
-                var(--accent-dark);
+    transform:
+        perspective(600px)
+        rotateX(55deg)
+        scale(1.5);
 
-            border-color:
-                var(--accent-dark);
+    transform-origin:
+        center bottom;
+}
 
-            transform:
-                translateY(-3px);
+.project-preview::after {
+    content: "";
 
-            box-shadow:
-                0 13px 30px
-                rgba(12,159,145,.20);
-        }
+    position: absolute;
 
+    width: 130px;
+    height: 130px;
 
-        .btn-outline {
+    left: 50%;
+    top: 50%;
 
-            color:
-                var(--text-dark);
+    transform: translate(-50%,-50%);
 
-            background:
-                white;
+    border:
+        1px solid
+        rgba(12,159,145,.20);
 
-            border:
-                1px solid
-                var(--border);
-        }
+    border-radius: 50%;
+}
 
+.project-map-label {
+    position: absolute;
 
-        .btn-outline:hover {
+    left: 25px;
+    top: 21px;
 
-            border-color:
-                var(--accent);
+    z-index: 3;
 
-            color:
-                var(--accent-dark);
+    padding: 7px 10px;
 
-            transform:
-                translateY(-3px);
+    border-radius: 5px;
 
-            box-shadow:
-                var(--shadow);
-        }
+    background:
+        rgba(255,255,255,.90);
 
+    border:
+        1px solid
+        rgba(12,159,145,.15);
 
-        /* =====================================================
-           TECH CHIPS
-        ====================================================== */
+    color: var(--accent-dark);
 
-        .tech-line {
+    font-size: 10px;
 
-            display:
-                flex;
+    letter-spacing: 1.8px;
 
-            flex-wrap:
-                wrap;
+    font-weight: 800;
 
-            gap:
-                9px;
+    text-transform: uppercase;
+}
 
-            margin-top:
-                35px;
-        }
+.project-center-icon {
+    position: absolute;
 
+    z-index: 3;
 
-        .tech-chip {
+    left: 50%;
+    top: 50%;
 
-            padding:
-                7px 12px;
+    transform: translate(-50%,-50%);
 
-            border:
-                1px solid
-                var(--border);
+    width: 78px;
+    height: 78px;
 
-            border-radius:
-                6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-            background:
-                rgba(255,255,255,.75);
+    border-radius: 50%;
 
-            color:
-                #657486;
+    background:
+        rgba(255,255,255,.93);
 
-            font-size:
-                12px;
+    color: var(--accent);
 
-            font-weight:
-                600;
-        }
+    font-size: 29px;
 
+    box-shadow:
+        0 10px 30px rgba(24,54,80,.10);
+}
 
-        /* =====================================================
-           HERO MAP VISUAL
-        ====================================================== */
+.project-content {
+    padding: 31px;
+}
 
-        .hero-visual {
+.project-category {
+    margin-bottom: 10px;
 
-            min-height:
-                440px;
+    color: var(--accent-dark);
 
-            display:
-                flex;
+    font-size: 11px;
 
-            align-items:
-                center;
+    letter-spacing: 1.7px;
 
-            justify-content:
-                center;
+    text-transform: uppercase;
 
-            position:
-                relative;
-        }
+    font-weight: 800;
+}
 
+.project-content h3 {
+    margin-bottom: 12px;
 
-        .map-orbit {
+    color: var(--dark);
 
-            width:
-                335px;
+    font-size: 23px;
 
-            height:
-                335px;
+    line-height: 1.3;
+}
 
-            border:
-                1px solid
-                rgba(12,159,145,.25);
+.project-content p {
+    margin-bottom: 19px;
 
-            border-radius:
-                50%;
+    color: var(--muted);
 
-            position:
-                relative;
+    font-size: 14px;
 
-            animation:
-                floating 6s
-                ease-in-out
-                infinite;
-        }
+    line-height: 1.75;
+}
 
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
 
-        .map-orbit::before {
+    gap: 7px;
 
-            content:
-                "";
+    margin-bottom: 22px;
+}
 
-            position:
-                absolute;
+.project-tag {
+    padding: 6px 9px;
 
-            inset:
-                28px;
+    border: 1px solid var(--border);
 
-            border:
-                1px dashed
-                rgba(39,120,200,.25);
+    border-radius: 5px;
 
-            border-radius:
-                50%;
-        }
+    background: #fafcfd;
 
+    color: #68788a;
 
-        .map-orbit::after {
+    font-size: 10px;
 
-            content:
-                "";
+    font-weight: 650;
+}
 
-            position:
-                absolute;
+.project-links {
+    display: flex;
 
-            inset:
-                67px;
+    flex-wrap: wrap;
 
-            border:
-                1px solid
-                rgba(12,159,145,.12);
+    gap: 18px;
+}
 
-            border-radius:
-                50%;
-        }
+.project-links a {
+    color: var(--accent-dark);
 
+    font-size: 13px;
 
-        .map-core {
+    font-weight: 750;
 
-            position:
-                absolute;
+    transition: .25s ease;
+}
 
-            width:
-                190px;
+.project-links a:hover {
+    color: var(--blue);
 
-            height:
-                190px;
+    transform: translateX(3px);
+}
 
-            top:
-                50%;
 
-            left:
-                50%;
+/* =========================================================
+   SKILLS
+========================================================= */
 
-            transform:
-                translate(-50%,-50%);
+.skills-section {
+    background: var(--soft);
+}
 
-            display:
-                flex;
+.skills-grid {
+    display: grid;
 
-            flex-direction:
-                column;
+    grid-template-columns:
+        repeat(3,1fr);
 
-            align-items:
-                center;
+    gap: 18px;
+}
 
-            justify-content:
-                center;
+.skill-group {
+    padding: 28px;
 
-            border:
-                1px solid
-                rgba(12,159,145,.25);
+    background: white;
 
-            border-radius:
-                50%;
+    border: 1px solid var(--border);
 
-            background:
-                rgba(255,255,255,.90);
+    border-radius: 10px;
 
-            backdrop-filter:
-                blur(15px);
+    box-shadow:
+        0 7px 28px rgba(24,54,80,.045);
+}
 
-            box-shadow:
-                0 20px 60px
-                rgba(24,54,80,.10);
-        }
+.skill-group h3 {
+    margin-bottom: 18px;
 
+    color: var(--dark);
 
-        .map-core i {
+    font-size: 16px;
+}
 
-            color:
-                var(--accent);
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
 
-            font-size:
-                47px;
+    gap: 8px;
+}
 
-            margin-bottom:
-                13px;
-        }
+.skill {
+    padding: 7px 10px;
 
+    border: 1px solid var(--border);
 
-        .map-core strong {
+    border-radius: 5px;
 
-            font-size:
-                16px;
+    color: #657486;
 
-            color:
-                var(--text-dark);
-        }
+    font-size: 11px;
 
+    font-weight: 600;
 
-        .map-core small {
+    transition: .25s ease;
+}
 
-            color:
-                var(--muted);
+.skill:hover {
+    color: var(--accent-dark);
 
-            font-size:
-                11px;
+    border-color:
+        rgba(12,159,145,.35);
 
-            margin-top:
-                4px;
-        }
+    background: var(--accent-light);
+}
 
 
-        .map-point {
+/* =========================================================
+   CONTACT
+========================================================= */
 
-            position:
-                absolute;
+.contact-box {
+    position: relative;
+    overflow: hidden;
 
-            width:
-                10px;
+    padding: 58px;
 
-            height:
-                10px;
+    border:
+        1px solid
+        rgba(12,159,145,.18);
 
-            border-radius:
-                50%;
+    border-radius: 15px;
 
-            background:
-                var(--accent);
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #edf9f7
+        );
 
-            box-shadow:
-                0 0 0 6px
-                rgba(12,159,145,.10);
-        }
+    box-shadow: var(--shadow);
+}
 
+.contact-box::after {
+    content: "";
 
-        .point-1 {
-            top: 16%;
-            left: 50%;
-        }
+    position: absolute;
 
+    width: 300px;
+    height: 300px;
 
-        .point-2 {
-            top: 60%;
-            right: 6%;
-        }
+    right: -100px;
+    top: -130px;
 
+    border-radius: 50%;
 
-        .point-3 {
-            bottom: 10%;
-            left: 27%;
-        }
+    background:
+        rgba(12,159,145,.08);
+}
 
+.contact-content {
+    position: relative;
+    z-index: 2;
+}
 
-        .point-4 {
-            top: 36%;
-            left: 3%;
-        }
+.contact-box h2 {
+    margin-top: 10px;
 
+    color: var(--dark);
 
-        @keyframes floating {
+    font-size:
+        clamp(34px,5vw,53px);
 
-            0%,100% {
+    line-height: 1.12;
 
-                transform:
-                    translateY(0);
-            }
+    letter-spacing: -1.5px;
+}
 
-            50% {
+.contact-box p {
+    max-width: 690px;
 
-                transform:
-                    translateY(-13px);
-            }
+    margin-top: 15px;
 
-        }
+    color: var(--muted);
 
+    font-size: 16px;
+}
 
-        /* =====================================================
-           SECTION HEADINGS
-        ====================================================== */
+.contact-buttons {
+    display: flex;
 
-        .section-heading {
+    flex-wrap: wrap;
 
-            margin-bottom:
-                55px;
-        }
+    gap: 12px;
 
+    margin-top: 30px;
+}
 
-        .section-number {
+.contact-btn {
+    display: inline-flex;
 
-            color:
-                var(--accent-dark);
+    align-items: center;
+    justify-content: center;
 
-            font-size:
-                12px;
+    gap: 9px;
 
-            letter-spacing:
-                2.5px;
+    min-height: 48px;
 
-            font-weight:
-                800;
+    padding: 11px 19px;
 
-            margin-bottom:
-                12px;
-        }
+    border: 1px solid var(--border);
 
+    border-radius: 8px;
 
-        .section-heading h2 {
+    background: white;
 
-            font-size:
-                clamp(35px,5vw,52px);
+    color: var(--dark);
 
-            line-height:
-                1.15;
+    font-size: 13px;
 
-            letter-spacing:
-                -1.5px;
+    font-weight: 750;
 
-            color:
-                var(--text-dark);
-        }
+    box-shadow:
+        0 5px 18px rgba(24,54,80,.06);
 
+    transition: .3s ease;
+}
 
-        .section-heading p {
+.contact-btn:hover {
+    transform: translateY(-4px);
 
-            max-width:
-                720px;
+    box-shadow:
+        0 12px 28px rgba(24,54,80,.11);
+}
 
-            margin-top:
-                17px;
 
-            color:
-                var(--muted);
+/* FIVERR */
 
-            font-size:
-                16px;
-        }
+.fiverr-btn {
+    border-color: #20b486;
+    color: #168965;
+    background: #effbf6;
+}
 
+.fiverr-btn:hover {
+    background: #20b486;
+    color: white;
+}
 
-        /* =====================================================
-           ABOUT
-        ====================================================== */
 
-        .about-grid {
+/* UPWORK */
 
-            display:
-                grid;
+.upwork-btn {
+    border-color: #35a87b;
+    color: #23845f;
+    background: #effaf5;
+}
 
-            grid-template-columns:
-                1.08fr .92fr;
+.upwork-btn:hover {
+    background: #35a87b;
+    color: white;
+}
 
-            gap:
-                75px;
 
-            align-items:
-                center;
-        }
+/* FREELANCER */
 
+.freelancer-btn {
+    border-color: #2588d8;
+    color: #1c6eaf;
+    background: #eef7fd;
+}
 
-        .about-text p {
+.freelancer-btn:hover {
+    background: #2588d8;
+    color: white;
+}
 
-            color:
-                var(--muted);
 
-            font-size:
-                16px;
+/* WHATSAPP CONTACT */
 
-            margin-bottom:
-                21px;
-        }
+.whatsapp-btn {
+    border-color: #38b978;
+    color: #218c58;
+    background: #f0fbf5;
+}
 
+.whatsapp-btn:hover {
+    background: #38b978;
+    color: white;
+}
 
-        .about-text strong {
 
-            color:
-                var(--text-dark);
-        }
+/* LINKEDIN CONTACT */
 
+.linkedin-btn {
+    border-color: #3b82c4;
+    color: #21679e;
+    background: #f0f7fd;
+}
 
-        .about-stats {
+.linkedin-btn:hover {
+    background: #3b82c4;
+    color: white;
+}
 
-            display:
-                grid;
 
-            grid-template-columns:
-                repeat(2,1fr);
+/* =========================================================
+   FOOTER
+========================================================= */
 
-            gap:
-                17px;
-        }
+footer {
+    padding: 38px 0;
 
+    border-top: 1px solid var(--border);
 
-        .stat-card {
+    background: white;
 
-            padding:
-                31px;
+    color: #738294;
 
-            background:
-                white;
+    font-size: 12px;
+}
 
-            border:
-                1px solid
-                var(--border);
+.footer-inner {
+    display: flex;
 
-            border-radius:
-                11px;
+    align-items: center;
+    justify-content: space-between;
 
-            box-shadow:
-                var(--shadow);
+    gap: 20px;
+}
 
-            transition:
-                .3s ease;
-        }
 
+/* =========================================================
+   TABLET
+========================================================= */
 
-        .stat-card:hover {
+@media (max-width: 1050px) {
 
-            transform:
-                translateY(-6px);
+    .nav-links {
+        gap: 18px;
+    }
 
-            border-color:
-                rgba(12,159,145,.35);
+    .hero-grid {
+        gap: 35px;
+    }
 
-            box-shadow:
-                var(--shadow-hover);
-        }
+    .services-grid {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
 
+}
 
-        .stat-card strong {
 
-            display:
-                block;
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
 
-            font-size:
-                32px;
+@media (max-width: 900px) {
 
-            color:
-                var(--accent);
+    .hero-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
 
-            line-height:
-                1.2;
+    .hero {
+        padding-top: 125px;
+    }
 
-            margin-bottom:
-                6px;
-        }
+    .hero-content {
+        text-align: left;
+    }
 
+    .hero-visual {
+        min-height: 410px;
+    }
 
-        .stat-card span {
+    .map-orbit {
+        width: min(390px, 82vw);
+        height: min(390px, 82vw);
+    }
 
-            color:
-                var(--muted);
+    .skills-grid {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
 
-            font-size:
-                13px;
+}
 
-            font-weight:
-                600;
-        }
 
+/* =========================================================
+   MOBILE
+========================================================= */
 
-        /* =====================================================
-           SERVICES
-        ====================================================== */
+@media (max-width: 760px) {
 
-        .services-section {
+    body {
+        font-size: 15px;
+    }
 
-            background:
-                var(--background-soft);
-        }
+    .container {
+        width: calc(100% - 32px);
+    }
 
+    section {
+        padding: 82px 0;
+    }
 
-        .services-grid {
 
-            display:
-                grid;
+    /* NAVBAR */
 
-            grid-template-columns:
-                repeat(4,1fr);
+    .navbar {
+        height: 68px;
+    }
 
-            gap:
-                18px;
-        }
+    .nav-links {
+        display: none;
+    }
 
+    .mobile-menu-btn {
+        display: flex;
+    }
 
-        .service-card {
+    .mobile-menu {
+        top: 68px;
+    }
 
-            background:
-                white;
 
-            border:
-                1px solid
-                var(--border);
+    /* HERO */
 
-            border-radius:
-                11px;
+    .hero {
+        min-height: auto;
 
-            padding:
-                31px 27px;
+        padding-top: 125px;
+        padding-bottom: 75px;
+    }
 
-            box-shadow:
-                0 7px 28px
-                rgba(24,54,80,.055);
+    .hero-grid {
+        grid-template-columns: 1fr;
 
-            transition:
-                .35s ease;
-        }
+        gap: 35px;
+    }
 
+    .hero h1 {
+        font-size:
+            clamp(43px, 13vw, 64px);
 
-        .service-card:hover {
+        line-height: 1.03;
 
-            transform:
-                translateY(-8px);
+        letter-spacing: -2.2px;
+    }
 
-            border-color:
-                rgba(12,159,145,.32);
+    .hero-description {
+        margin-top: 24px;
 
-            box-shadow:
-                var(--shadow-hover);
-        }
+        font-size: 16px;
 
+        line-height: 1.8;
+    }
 
-        .service-icon {
+    .hero-buttons {
+        display: grid;
 
-            width:
-                48px;
+        grid-template-columns: 1fr;
 
-            height:
-                48px;
+        gap: 12px;
+    }
 
-            display:
-                flex;
+    .btn {
+        width: 100%;
 
-            align-items:
-                center;
+        min-height: 52px;
 
-            justify-content:
-                center;
+        font-size: 15px;
+    }
 
-            border-radius:
-                9px;
+    .tech-line {
+        gap: 8px;
 
-            background:
-                var(--accent-light);
+        margin-top: 28px;
+    }
 
-            color:
-                var(--accent-dark);
+    .tech-chip {
+        padding: 8px 10px;
 
-            font-size:
-                20px;
+        font-size: 11px;
+    }
 
-            margin-bottom:
-                22px;
-        }
 
+    /* HERO VISUAL */
 
-        .service-card h3 {
+    .hero-visual {
+        min-height: 320px;
 
-            font-size:
-                18px;
+        order: 2;
+    }
 
-            color:
-                var(--text-dark);
+    .map-orbit {
+        width: min(315px, 82vw);
+        height: min(315px, 82vw);
+    }
 
-            margin-bottom:
-                11px;
-        }
+    .map-core {
+        width: 155px;
+        height: 155px;
+    }
 
+    .map-core i {
+        font-size: 29px;
+        margin-bottom: 7px;
+    }
 
-        .service-card p {
+    .map-core strong {
+        font-size: 14px;
+    }
 
-            color:
-                var(--muted);
+    .map-core small {
+        font-size: 10px;
+    }
 
-            font-size:
-                14px;
 
-            line-height:
-                1.75;
-        }
+    /* SOCIAL BAR */
 
+    .connect-rail {
+        left: 50%;
+        bottom: 16px;
 
-        /* =====================================================
-           PROJECTS
-        ====================================================== */
+        transform: translateX(-50%);
 
-        .projects-grid {
+        flex-direction: row;
 
-            display:
-                grid;
+        width: auto;
 
-            grid-template-columns:
-                repeat(2,1fr);
+        padding: 7px 9px;
 
-            gap:
-                23px;
-        }
+        border:
+            1px solid
+            var(--border);
 
+        border-radius: 14px;
 
-        .project-card {
+        background:
+            rgba(255,255,255,.97);
 
-            background:
-                white;
+        backdrop-filter: blur(15px);
 
-            border:
-                1px solid
-                var(--border);
+        box-shadow:
+            0 12px 35px
+            rgba(24,54,80,.13);
+    }
 
-            border-radius:
-                13px;
+    .connect-label,
+    .connect-line {
+        display: none;
+    }
 
-            overflow:
-                hidden;
+    .social-icon {
+        width: 39px;
+        height: 39px;
 
-            box-shadow:
-                var(--shadow);
+        margin: 0 2px;
 
-            transition:
-                transform .35s ease,
-                box-shadow .35s ease,
-                border-color .35s ease;
-        }
+        box-shadow: none;
+    }
 
+    .social-icon:hover {
+        transform: scale(1.06);
+    }
 
-        .project-card:hover {
+    .social-tooltip {
+        display: none;
+    }
 
-            transform:
-                translateY(-8px);
 
-            border-color:
-                rgba(12,159,145,.35);
+    /* SECTION HEADINGS */
 
-            box-shadow:
-                var(--shadow-hover);
-        }
+    .section-heading {
+        margin-bottom: 38px;
+    }
 
+    .section-heading h2 {
+        font-size:
+            clamp(32px, 9vw, 45px);
 
-        .project-preview {
+        letter-spacing: -1px;
+    }
 
-            height:
-                235px;
+    .section-heading p {
+        font-size: 15px;
+    }
 
-            position:
-                relative;
 
-            overflow:
-                hidden;
+    /* ABOUT */
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #e8f5f3,
-                    #edf5fb
-                );
-        }
+    .about-grid {
+        grid-template-columns: 1fr;
 
+        gap: 38px;
+    }
 
-        .project-preview::before {
+    .about-text p {
+        font-size: 15px;
+    }
 
-            content:
-                "";
+    .about-stats {
+        grid-template-columns:
+            repeat(2,1fr);
 
-            position:
-                absolute;
+        gap: 12px;
+    }
 
-            inset:
-                0;
+    .stat-card {
+        padding: 22px 17px;
+    }
 
-            background-image:
-                linear-gradient(
-                    rgba(12,159,145,.09) 1px,
-                    transparent 1px
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(12,159,145,.09) 1px,
-                    transparent 1px
-                );
+    .stat-card strong {
+        font-size: 27px;
+    }
 
-            background-size:
-                35px 35px;
+    .stat-card span {
+        font-size: 11px;
+    }
 
-            transform:
-                perspective(600px)
-                rotateX(55deg)
-                scale(1.5);
 
-            transform-origin:
-                center bottom;
+    /* SERVICES */
 
-            transition:
-                .5s ease;
-        }
+    .services-grid {
+        grid-template-columns: 1fr;
 
+        gap: 14px;
+    }
 
-        .project-card:hover
-        .project-preview::before {
+    .service-card {
+        padding: 26px 22px;
+    }
 
-            transform:
-                perspective(600px)
-                rotateX(40deg)
-                scale(1.7);
-        }
 
+    /* PROJECTS */
 
-        .project-preview::after {
+    .projects-grid {
+        grid-template-columns: 1fr;
 
-            content:
-                "";
+        gap: 17px;
+    }
 
-            position:
-                absolute;
+    .project-preview {
+        height: 205px;
+    }
 
-            width:
-                130px;
+    .project-content {
+        padding: 25px 22px;
+    }
 
-            height:
-                130px;
+    .project-content h3 {
+        font-size: 21px;
+    }
 
-            border-radius:
-                50%;
+    .project-content p {
+        font-size: 14px;
+    }
 
-            border:
-                1px solid
-                rgba(12,159,145,.20);
 
-            left:
-                50%;
+    /* SKILLS */
 
-            top:
-                50%;
+    .skills-grid {
+        grid-template-columns: 1fr;
 
-            transform:
-                translate(-50%,-50%);
-        }
+        gap: 14px;
+    }
 
+    .skill-group {
+        padding: 23px;
+    }
 
-        .project-map-label {
 
-            position:
-                absolute;
+    /* CONTACT */
 
-            left:
-                25px;
+    .contact-box {
+        padding: 35px 23px;
 
-            top:
-                21px;
+        border-radius: 13px;
+    }
 
-            z-index:
-                3;
+    .contact-box h2 {
+        font-size:
+            clamp(32px, 9vw, 45px);
+    }
 
-            padding:
-                7px 10px;
+    .contact-box p {
+        font-size: 15px;
+    }
 
-            border-radius:
-                5px;
+    .contact-buttons {
+        display: grid;
 
-            background:
-                rgba(255,255,255,.88);
+        grid-template-columns: 1fr;
 
-            border:
-                1px solid
-                rgba(12,159,145,.15);
+        gap: 10px;
+    }
 
-            color:
-                var(--accent-dark);
+    .contact-btn {
+        width: 100%;
 
-            font-size:
-                10px;
+        min-height: 50px;
+    }
 
-            letter-spacing:
-                1.8px;
 
-            font-weight:
-                800;
+    /* FOOTER */
 
-            text-transform:
-                uppercase;
-        }
+    .footer-inner {
+        flex-direction: column;
 
+        align-items: flex-start;
 
-        .project-center-icon {
+        gap: 7px;
+    }
 
-            position:
-                absolute;
+}
 
-            z-index:
-                3;
 
-            left:
-                50%;
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
 
-            top:
-                50%;
+@media (max-width: 390px) {
 
-            transform:
-                translate(-50%,-50%);
+    .container {
+        width: calc(100% - 24px);
+    }
 
-            width:
-                78px;
+    .hero {
+        padding-top: 112px;
+    }
 
-            height:
-                78px;
+    .hero h1 {
+        font-size: 43px;
+    }
 
-            display:
-                flex;
+    .hero-description {
+        font-size: 15px;
+    }
 
-            align-items:
-                center;
+    .tech-chip {
+        font-size: 10px;
+        padding: 7px 9px;
+    }
 
-            justify-content:
-                center;
+    .social-icon {
+        width: 36px;
+        height: 36px;
+    }
 
-            border-radius:
-                50%;
+    .social-icon i {
+        font-size: 14px;
+    }
 
-            background:
-                rgba(255,255,255,.92);
+    .map-orbit {
+        width: 285px;
+        height: 285px;
+    }
 
-            color:
-                var(--accent);
+}
 
-            font-size:
-                29px;
 
-            box-shadow:
-                0 10px 30px
-                rgba(24,54,80,.10);
-        }
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
 
+@media (prefers-reduced-motion: reduce) {
 
-        .project-content {
+    html {
+        scroll-behavior: auto;
+    }
 
-            padding:
-                31px;
-        }
+    *,
+    *::before {
+        transition: none !important;
+        animation: none !important;
+    }
 
+}
 
-        .project-category {
-
-            color:
-                var(--accent-dark);
-
-            font-size:
-                11px;
-
-            letter-spacing:
-                1.7px;
-
-            text-transform:
-                uppercase;
-
-            font-weight:
-                800;
-
-            margin-bottom:
-                10px;
-        }
-
-
-        .project-content h3 {
-
-            color:
-                var(--text-dark);
-
-            font-size:
-                23px;
-
-            line-height:
-                1.3;
-
-            margin-bottom:
-                12px;
-        }
-
-
-        .project-content p {
-
-            color:
-                var(--muted);
-
-            font-size:
-                14px;
-
-            line-height:
-                1.75;
-
-            margin-bottom:
-                19px;
-        }
-
-
-        .project-tags {
-
-            display:
-                flex;
-
-            flex-wrap:
-                wrap;
-
-            gap:
-                7px;
-
-            margin-bottom:
-                22px;
-        }
-
-
-        .project-tag {
-
-            padding:
-                6px 9px;
-
-            border:
-                1px solid
-                var(--border);
-
-            border-radius:
-                5px;
-
-            color:
-                #68788a;
-
-            font-size:
-                10px;
-
-            font-weight:
-                650;
-
-            background:
-                #fafcfd;
-        }
-
-
-        .project-links {
-
-            display:
-                flex;
-
-            gap:
-                18px;
-
-            align-items:
-                center;
-        }
-
-
-        .project-links a {
-
-            color:
-                var(--accent-dark);
-
-            font-size:
-                13px;
-
-            font-weight:
-                750;
-
-            transition:
-                .25s ease;
-        }
-
-
-        .project-links a:hover {
-
-            color:
-                var(--blue);
-
-            transform:
-                translateX(3px);
-        }
-
-
-        /* =====================================================
-           SKILLS
-        ====================================================== */
-
-        .skills-section {
-
-            background:
-                var(--background-soft);
-        }
-
-
-        .skills-grid {
-
-            display:
-                grid;
-
-            grid-template-columns:
-                repeat(3,1fr);
-
-            gap:
-                18px;
-        }
-
-
-        .skill-group {
-
-            background:
-                white;
-
-            border:
-                1px solid
-                var(--border);
-
-            border-radius:
-                10px;
-
-            padding:
-                28px;
-
-            box-shadow:
-                0 7px 28px
-                rgba(24,54,80,.045);
-        }
-
-
-        .skill-group h3 {
-
-            font-size:
-                16px;
-
-            color:
-                var(--text-dark);
-
-            margin-bottom:
-                18px;
-        }
-
-
-        .skill-list {
-
-            display:
-                flex;
-
-            flex-wrap:
-                wrap;
-
-            gap:
-                8px;
-        }
-
-
-        .skill {
-
-            padding:
-                7px 10px;
-
-            border:
-                1px solid
-                var(--border);
-
-            border-radius:
-                5px;
-
-            color:
-                #657486;
-
-            font-size:
-                11px;
-
-            font-weight:
-                600;
-
-            transition:
-                .25s ease;
-        }
-
-
-        .skill:hover {
-
-            color:
-                var(--accent-dark);
-
-            border-color:
-                rgba(12,159,145,.35);
-
-            background:
-                var(--accent-light);
-        }
-
-
-        /* =====================================================
-           CONTACT
-        ====================================================== */
-
-        .contact-box {
-
-            position:
-                relative;
-
-            overflow:
-                hidden;
-
-            padding:
-                58px;
-
-            border:
-                1px solid
-                rgba(12,159,145,.18);
-
-            border-radius:
-                15px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #ffffff,
-                    #edf9f7
-                );
-
-            box-shadow:
-                var(--shadow);
-        }
-
-
-        .contact-box::after {
-
-            content:
-                "";
-
-            position:
-                absolute;
-
-            width:
-                300px;
-
-            height:
-                300px;
-
-            border-radius:
-                50%;
-
-            right:
-                -100px;
-
-            top:
-                -130px;
-
-            background:
-                rgba(12,159,145,.08);
-        }
-
-
-        .contact-content {
-
-            position:
-                relative;
-
-            z-index:
-                2;
-        }
-
-
-        .contact-box h2 {
-
-            font-size:
-                clamp(34px,5vw,53px);
-
-            line-height:
-                1.12;
-
-            letter-spacing:
-                -1.5px;
-
-            color:
-                var(--text-dark);
-
-            margin-top:
-                10px;
-        }
-
-
-        .contact-box p {
-
-            max-width:
-                690px;
-
-            margin-top:
-                15px;
-
-            color:
-                var(--muted);
-
-            font-size:
-                16px;
-        }
-
-
-        .contact-buttons {
-
-            display:
-                flex;
-
-            flex-wrap:
-                wrap;
-
-            gap:
-                12px;
-
-            margin-top:
-                30px;
-        }
-
-
-        .contact-btn {
-
-            display:
-                inline-flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                center;
-
-            gap:
-                9px;
-
-            min-height:
-                48px;
-
-            padding:
-                11px 19px;
-
-            border-radius:
-                8px;
-
-            border:
-                1px solid
-                var(--border);
-
-            background:
-                white;
-
-            color:
-                var(--text-dark);
-
-            font-size:
-                13px;
-
-            font-weight:
-                750;
-
-            box-shadow:
-                0 5px 18px
-                rgba(24,54,80,.06);
-
-            transition:
-                .3s ease;
-        }
-
-
-        .contact-btn:hover {
-
-            transform:
-                translateY(-4px);
-
-            box-shadow:
-                0 12px 28px
-                rgba(24,54,80,.11);
-        }
-
-
-        /* =====================================================
-           FIVERR
-        ====================================================== */
-
-        .fiverr-btn {
-
-            border-color:
-                #20b486;
-
-            color:
-                #168965;
-
-            background:
-                #effbf6;
-        }
-
-
-        .fiverr-btn:hover {
-
-            background:
-                #20b486;
-
-            color:
-                white;
-        }
-
-
-        /* =====================================================
-           UPWORK
-        ====================================================== */
-
-        .upwork-btn {
-
-            border-color:
-                #35a87b;
-
-            color:
-                #23845f;
-
-            background:
-                #effaf5;
-        }
-
-
-        .upwork-btn:hover {
-
-            background:
-                #35a87b;
-
-            color:
-                white;
-        }
-
-
-        /* =====================================================
-           FREELANCER
-        ====================================================== */
-
-        .freelancer-btn {
-
-            border-color:
-                #2588d8;
-
-            color:
-                #1c6eaf;
-
-            background:
-                #eef7fd;
-        }
-
-
-        .freelancer-btn:hover {
-
-            background:
-                #2588d8;
-
-            color:
-                white;
-        }
-
-
-        /* =====================================================
-           WHATSAPP CONTACT
-        ====================================================== */
-
-        .whatsapp-btn {
-
-            border-color:
-                #38b978;
-
-            color:
-                #218c58;
-
-            background:
-                #f0fbf5;
-        }
-
-
-        .whatsapp-btn:hover {
-
-            background:
-                #38b978;
-
-            color:
-                white;
-        }
-
-
-        /* =====================================================
-           LINKEDIN
-        ====================================================== */
-
-        .linkedin-btn {
-
-            border-color:
-                #3b82c4;
-
-            color:
-                #21679e;
-
-            background:
-                #f0f7fd;
-        }
-
-
-        .linkedin-btn:hover {
-
-            background:
-                #3b82c4;
-
-            color:
-                white;
-        }
-
-
-        /* =====================================================
-           FOOTER
-        ====================================================== */
-
-        footer {
-
-            padding:
-                38px 0;
-
-            border-top:
-                1px solid
-                var(--border);
-
-            background:
-                white;
-
-            color:
-                #738294;
-
-            font-size:
-                12px;
-        }
-
-
-        .footer-inner {
-
-            display:
-                flex;
-
-            align-items:
-                center;
-
-            justify-content:
-                space-between;
-
-            gap:
-                20px;
-        }
-
-
-        /* =====================================================
-           RESPONSIVE
-        ====================================================== */
-
-        @media (max-width: 1050px) {
-
-            .nav-links {
-
-                gap:
-                    18px;
-            }
-
-
-            .hero-grid {
-
-                gap:
-                    40px;
-            }
-
-
-            .services-grid {
-
-                grid-template-columns:
-                    repeat(2,1fr);
-            }
-
-        }
-
-
-        @media (max-width: 900px) {
-
-            .hero-grid,
-            .about-grid {
-
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .hero-visual {
-
-                min-height:
-                    350px;
-            }
-
-
-            .hero {
-
-                padding-top:
-                    130px;
-            }
-
-
-            .skills-grid {
-
-                grid-template-columns:
-                    repeat(2,1fr);
-            }
-
-        }
-
-
-        @media (max-width: 760px) {
-
-            .container {
-
-                width:
-                    calc(100% - 32px);
-            }
-
-
-            section {
-
-                padding:
-                    85px 0;
-            }
-
-
-            .navbar {
-
-                height:
-                    66px;
-            }
-
-
-            .nav-links {
-
-                display:
-                    none;
-            }
-
-
-            .hero h1 {
-
-                font-size:
-                    clamp(43px,13vw,65px);
-
-                letter-spacing:
-                    -2px;
-            }
-
-
-            .hero-description {
-
-                font-size:
-                    16px;
-            }
-
-
-            .map-orbit {
-
-                width:
-                    270px;
-
-                height:
-                    270px;
-            }
-
-
-            .map-core {
-
-                width:
-                    155px;
-
-                height:
-                    155px;
-            }
-
-
-            .map-core i {
-
-                font-size:
-                    38px;
-            }
-
-
-            .projects-grid,
-            .services-grid,
-            .skills-grid {
-
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .about-stats {
-
-                grid-template-columns:
-                    repeat(2,1fr);
-            }
-
-
-            /* MOBILE SOCIAL BAR */
-
-            .connect-rail {
-
-                left:
-                    auto;
-
-                right:
-                    15px;
-
-                bottom:
-                    76px;
-
-                flex-direction:
-                    row;
-
-                padding:
-                    7px;
-
-                border:
-                    1px solid
-                    var(--border);
-
-                border-radius:
-                    12px;
-
-                background:
-                    rgba(255,255,255,.95);
-
-                backdrop-filter:
-                    blur(15px);
-
-                box-shadow:
-                    0 12px 35px
-                    rgba(24,54,80,.12);
-            }
-
-
-            .connect-label,
-            .connect-line {
-
-                display:
-                    none;
-            }
-
-
-            .social-icon {
-
-                width:
-                    40px;
-
-                height:
-                    40px;
-
-                margin:
-                    0 2px;
-            }
-
-
-            .social-tooltip {
-
-                left:
-                    auto;
-
-                right:
-                    0;
-
-                top:
-                    -42px;
-
-                transform:
-                    translateY(7px);
-            }
-
-
-            .social-icon:hover
-            .social-tooltip {
-
-                transform:
-                    translateY(0);
-            }
-
-
-            /* MOBILE WHATSAPP */
-
-            .whatsapp-float {
-
-                right:
-                    15px;
-
-                bottom:
-                    15px;
-
-                padding:
-                    12px 16px;
-
-                font-size:
-                    12px;
-            }
-
-
-            .contact-box {
-
-                padding:
-                    35px 25px;
-            }
-
-
-            .contact-buttons {
-
-                flex-direction:
-                    column;
-
-                align-items:
-                    stretch;
-            }
-
-
-            .contact-btn {
-
-                width:
-                    100%;
-            }
-
-
-            .footer-inner {
-
-                flex-direction:
-                    column;
-
-                align-items:
-                    flex-start;
-            }
-
-        }
-
-
-        /* =====================================================
-           REDUCED MOTION
-        ====================================================== */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-
-                scroll-behavior:
-                    auto;
-            }
-
-
-            *,
-            *::before {
-
-                animation:
-                    none !important;
-
-                transition:
-                    none !important;
-            }
-
-        }
-
-    </style>
-
+</style>
 </head>
 
 
@@ -2727,7 +2002,6 @@
 ></div>
 
 
-
 <!-- =====================================================
      NAVIGATION
 ====================================================== -->
@@ -2739,19 +2013,17 @@
 
     <div class="container nav-inner">
 
-
         <a
             href="#home"
             class="logo"
         >
-
             Aurangzeb<span>.</span>
-
         </a>
 
 
-        <nav class="nav-links">
+        <!-- DESKTOP NAV -->
 
+        <nav class="nav-links">
 
             <a
                 href="#home"
@@ -2760,62 +2032,108 @@
                 Home
             </a>
 
-
             <a href="#about">
                 About
             </a>
-
 
             <a href="#services">
                 Services
             </a>
 
-
             <a href="#projects">
                 Projects
             </a>
-
 
             <a href="#skills">
                 Skills
             </a>
 
-
             <a href="#contact">
                 Contact
             </a>
-
-
-            <!-- HIRE ME -->
 
             <a
                 href="#contact"
                 class="hire-nav"
             >
-
                 Hire Me
-
-                <i
-                    class="fa-solid fa-arrow-right"
-                ></i>
-
+                <i class="fa-solid fa-arrow-right"></i>
             </a>
 
-
         </nav>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
     </div>
 
 </header>
 
 
+<!-- =====================================================
+     MOBILE MENU
+====================================================== -->
+
+<div
+    class="mobile-menu"
+    id="mobileMenu"
+>
+
+    <a href="#home">
+        <span>Home</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="#about">
+        <span>About</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="#services">
+        <span>Services</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="#projects">
+        <span>Projects</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="#skills">
+        <span>Skills</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a href="#contact">
+        <span>Contact</span>
+        <i class="fa-solid fa-chevron-right"></i>
+    </a>
+
+    <a
+        href="#contact"
+        class="mobile-hire"
+    >
+        Hire Me
+        <i class="fa-solid fa-arrow-right"></i>
+    </a>
+
+</div>
+
 
 <!-- =====================================================
-     LEFT SOCIAL CONNECT
+     SOCIAL / CONNECT
 ====================================================== -->
 
 <aside class="connect-rail">
-
 
     <div class="connect-label">
         CONNECT
@@ -2831,16 +2149,11 @@
         class="social-icon"
         aria-label="GitHub"
     >
-
-        <i
-            class="fa-brands fa-github"
-        ></i>
-
+        <i class="fa-brands fa-github"></i>
 
         <span class="social-tooltip">
             GitHub — Code & Projects
         </span>
-
     </a>
 
 
@@ -2853,16 +2166,11 @@
         class="social-icon"
         aria-label="LinkedIn"
     >
-
-        <i
-            class="fa-brands fa-linkedin-in"
-        ></i>
-
+        <i class="fa-brands fa-linkedin-in"></i>
 
         <span class="social-tooltip">
             LinkedIn — Professional Profile
         </span>
-
     </a>
 
 
@@ -2875,16 +2183,11 @@
         class="social-icon"
         aria-label="YouTube"
     >
-
-        <i
-            class="fa-brands fa-youtube"
-        ></i>
-
+        <i class="fa-brands fa-youtube"></i>
 
         <span class="social-tooltip">
             YouTube — GIS & WebGIS Videos
         </span>
-
     </a>
 
 
@@ -2897,16 +2200,28 @@
         class="social-icon"
         aria-label="Instagram"
     >
-
-        <i
-            class="fa-brands fa-instagram"
-        ></i>
-
+        <i class="fa-brands fa-instagram"></i>
 
         <span class="social-tooltip">
             Instagram — Visual Updates
         </span>
+    </a>
 
+
+    <!-- WHATSAPP -->
+
+    <a
+        href="https://wa.me/923034161682"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="social-icon whatsapp-social"
+        aria-label="WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+
+        <span class="social-tooltip">
+            WhatsApp — Let's Talk
+        </span>
     </a>
 
 
@@ -2915,37 +2230,11 @@
 </aside>
 
 
-
-<!-- =====================================================
-     FLOATING WHATSAPP
-====================================================== -->
-
-<a
-    href="https://wa.me/923034161682"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="whatsapp-float"
-    aria-label="Chat with Aurangzeb on WhatsApp"
->
-
-    <i
-        class="fa-brands fa-whatsapp"
-    ></i>
-
-    <span>
-        Chat on WhatsApp
-    </span>
-
-</a>
-
-
-
 <!-- =====================================================
      MAIN
 ====================================================== -->
 
 <main>
-
 
 
 <!-- =====================================================
@@ -2962,16 +2251,12 @@
 
         <div class="hero-content">
 
-
             <div class="eyebrow">
-
                 GIS • WEBGIS • REMOTE SENSING
-
             </div>
 
 
             <h1>
-
                 GIS &
 
                 <span class="webgis">
@@ -2981,7 +2266,6 @@
                 <br>
 
                 Developer
-
             </h1>
 
 
@@ -2999,18 +2283,12 @@
 
             <div class="hero-buttons">
 
-
                 <a
                     href="#projects"
                     class="btn btn-primary"
                 >
-
                     View Projects
-
-                    <i
-                        class="fa-solid fa-arrow-right"
-                    ></i>
-
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
 
 
@@ -3018,11 +2296,8 @@
                     href="#contact"
                     class="btn btn-outline"
                 >
-
                     Let's Work Together
-
                 </a>
-
 
             </div>
 
@@ -3055,118 +2330,83 @@
 
             </div>
 
-
         </div>
 
 
-
-        <!-- HERO VISUAL -->
+        <!-- HERO MAP VISUAL -->
 
         <div class="hero-visual">
 
-
             <div class="map-orbit">
 
+                <div class="map-point point-1"></div>
 
-                <div
-                    class="map-point point-1"
-                ></div>
+                <div class="map-point point-2"></div>
 
+                <div class="map-point point-3"></div>
 
-                <div
-                    class="map-point point-2"
-                ></div>
-
-
-                <div
-                    class="map-point point-3"
-                ></div>
-
-
-                <div
-                    class="map-point point-4"
-                ></div>
+                <div class="map-point point-4"></div>
 
 
                 <div class="map-core">
-
 
                     <i
                         class="fa-solid fa-map-location-dot"
                     ></i>
 
-
                     <strong>
                         Spatial Intelligence
                     </strong>
-
 
                     <small>
                         GIS • Data • Maps
                     </small>
 
-
                 </div>
-
 
             </div>
 
-
         </div>
-
 
     </div>
 
 </section>
 
 
-
 <!-- =====================================================
      ABOUT
 ====================================================== -->
 
-<section
-    id="about"
->
+<section id="about">
 
     <div class="container">
 
 
         <div class="section-heading">
 
-
             <div class="section-number">
                 01 — ABOUT
             </div>
 
-
             <h2>
-
                 Turning 7 years of
                 geospatial experience
                 into practical solutions.
-
             </h2>
 
-
             <p>
-
                 Combining professional GIS experience
                 with modern web technologies to create
                 useful geospatial systems.
-
             </p>
 
-
         </div>
-
 
 
         <div class="about-grid">
 
 
             <div class="about-text">
-
 
                 <p>
 
@@ -3200,83 +2440,46 @@
 
                 </p>
 
-
             </div>
-
 
 
             <div class="about-stats">
 
-
-                <!-- EXPERIENCE -->
-
                 <div class="stat-card">
-
-                    <strong>
-                        7+
-                    </strong>
-
+                    <strong>7+</strong>
                     <span>
                         Years Professional Experience
                     </span>
-
                 </div>
 
-
-                <!-- GIS -->
-
                 <div class="stat-card">
-
-                    <strong>
-                        GIS
-                    </strong>
-
+                    <strong>GIS</strong>
                     <span>
                         Spatial Analysis
                     </span>
-
                 </div>
 
-
-                <!-- WEBGIS -->
-
                 <div class="stat-card">
-
-                    <strong>
-                        WebGIS
-                    </strong>
-
+                    <strong>WebGIS</strong>
                     <span>
                         Interactive Mapping
                     </span>
-
                 </div>
 
-
-                <!-- REMOTE SENSING -->
-
                 <div class="stat-card">
-
-                    <strong>
-                        RS
-                    </strong>
-
+                    <strong>RS</strong>
                     <span>
                         Remote Sensing
                     </span>
-
                 </div>
 
-
             </div>
-
 
         </div>
 
     </div>
 
 </section>
-
 
 
 <!-- =====================================================
@@ -3293,28 +2496,21 @@
 
         <div class="section-heading">
 
-
             <div class="section-number">
                 02 — SERVICES
             </div>
-
 
             <h2>
                 What I can build.
             </h2>
 
-
             <p>
-
                 Geospatial solutions ranging from
                 desktop GIS analysis to browser-based
                 interactive mapping applications.
-
             </p>
 
-
         </div>
-
 
 
         <div class="services-grid">
@@ -3322,122 +2518,79 @@
 
             <article class="service-card">
 
-
                 <div class="service-icon">
-
-                    <i
-                        class="fa-solid fa-layer-group"
-                    ></i>
-
+                    <i class="fa-solid fa-layer-group"></i>
                 </div>
-
 
                 <h3>
                     GIS & Spatial Analysis
                 </h3>
 
-
                 <p>
-
                     Spatial analysis, digitization,
                     data cleaning, geoprocessing,
                     thematic mapping and GIS
                     quality control.
-
                 </p>
-
 
             </article>
 
 
-
             <article class="service-card">
 
-
                 <div class="service-icon">
-
-                    <i
-                        class="fa-solid fa-globe"
-                    ></i>
-
+                    <i class="fa-solid fa-globe"></i>
                 </div>
-
 
                 <h3>
                     WebGIS Development
                 </h3>
 
-
                 <p>
-
                     Interactive web maps and
                     geospatial applications using
                     Leaflet, JavaScript, GeoJSON
                     and modern web technologies.
-
                 </p>
-
 
             </article>
 
 
-
             <article class="service-card">
 
-
                 <div class="service-icon">
-
-                    <i
-                        class="fa-solid fa-code"
-                    ></i>
-
+                    <i class="fa-solid fa-code"></i>
                 </div>
-
 
                 <h3>
                     GIS Automation
                 </h3>
 
-
                 <p>
-
                     Python-based geospatial workflows
                     for processing, analysis, conversion
                     and repetitive GIS tasks.
-
                 </p>
-
 
             </article>
 
 
-
             <article class="service-card">
 
-
                 <div class="service-icon">
-
-                    <i
-                        class="fa-solid fa-satellite"
-                    ></i>
-
+                    <i class="fa-solid fa-satellite"></i>
                 </div>
-
 
                 <h3>
                     Google Earth Engine
                 </h3>
 
-
                 <p>
-
                     Satellite imagery analysis,
                     vegetation monitoring,
                     environmental analysis and
                     time-series workflows.
-
                 </p>
-
 
             </article>
 
@@ -3449,101 +2602,70 @@
 </section>
 
 
-
 <!-- =====================================================
      PROJECTS
 ====================================================== -->
 
-<section
-    id="projects"
->
+<section id="projects">
 
     <div class="container">
 
 
         <div class="section-heading">
 
-
             <div class="section-number">
                 03 — PROJECTS
             </div>
-
 
             <h2>
                 Selected work.
             </h2>
 
-
             <p>
-
                 A selection of GIS, WebGIS and
                 remote sensing work demonstrating
                 practical geospatial development.
-
             </p>
 
-
         </div>
-
 
 
         <div class="projects-grid">
 
 
-
-            <!-- =================================================
-                 PROJECT 1 — URBANSCOPE GIS
-            ================================================== -->
+            <!-- PROJECT 1 -->
 
             <article class="project-card">
 
-
                 <div class="project-preview">
 
-
                     <div class="project-map-label">
-
                         Interactive WebGIS
-
                     </div>
-
 
                     <div class="project-center-icon">
-
-                        <i
-                            class="fa-solid fa-map"
-                        ></i>
-
+                        <i class="fa-solid fa-map"></i>
                     </div>
-
 
                 </div>
 
 
-
                 <div class="project-content">
 
-
                     <div class="project-category">
-
                         WebGIS • JavaScript
-
                     </div>
-
 
                     <h3>
                         UrbanScope GIS
                     </h3>
 
-
                     <p>
-
                         Administrative & Urban Land
                         Intelligence WebGIS designed
                         for interactive exploration of
                         Pakistan's administrative
                         boundaries.
-
                     </p>
 
 
@@ -3570,92 +2692,62 @@
 
                     <div class="project-links">
 
-
                         <a
                             href="https://aurangzeb-developer.github.io/UrbanScope-GIS/"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-
                             Live Demo ↗
-
                         </a>
-
 
                         <a
                             href="https://github.com/Aurangzeb-developer/UrbanScope-GIS"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-
                             GitHub ↗
-
                         </a>
-
 
                     </div>
 
-
                 </div>
-
 
             </article>
 
 
-
-            <!-- =================================================
-                 PROJECT 2 — QGIS2WEB
-            ================================================== -->
+            <!-- PROJECT 2 -->
 
             <article class="project-card">
 
-
                 <div class="project-preview">
 
-
                     <div class="project-map-label">
-
                         QGIS • QGIS2WEB
-
                     </div>
-
 
                     <div class="project-center-icon">
-
-                        <i
-                            class="fa-solid fa-earth-americas"
-                        ></i>
-
+                        <i class="fa-solid fa-earth-americas"></i>
                     </div>
-
 
                 </div>
 
 
-
                 <div class="project-content">
 
-
                     <div class="project-category">
-
                         WebGIS • QGIS
-
                     </div>
-
 
                     <h3>
                         Interactive WebGIS Map
                     </h3>
 
-
                     <p>
-
                         Interactive WebGIS application
                         created from QGIS using the
                         QGIS2Web workflow, transforming
                         GIS layers into a browser-based
                         mapping experience.
-
                     </p>
 
 
@@ -3682,91 +2774,57 @@
 
                     <div class="project-links">
 
-
-                        <!-- ACTUAL GITHUB REPOSITORY -->
-
                         <a
                             href="https://github.com/Aurangzeb-developer/qgis-qgis2web-interactive-webgis"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-
                             GitHub ↗
-
                         </a>
 
-
-                        <a
-                            href="#contact"
-                        >
-
+                        <a href="#contact">
                             Discuss Project ↗
-
                         </a>
-
 
                     </div>
 
-
                 </div>
-
 
             </article>
 
 
-
-            <!-- =================================================
-                 PROJECT 3 — RICE CROP MONITORING
-            ================================================== -->
+            <!-- PROJECT 3 -->
 
             <article class="project-card">
 
-
                 <div class="project-preview">
 
-
                     <div class="project-map-label">
-
                         Remote Sensing
-
                     </div>
-
 
                     <div class="project-center-icon">
-
-                        <i
-                            class="fa-solid fa-seedling"
-                        ></i>
-
+                        <i class="fa-solid fa-seedling"></i>
                     </div>
-
 
                 </div>
 
 
-
                 <div class="project-content">
 
-
                     <div class="project-category">
-
                         Google Earth Engine
-
                     </div>
-
 
                     <h3>
                         Rice Crop Monitoring
                     </h3>
 
-
                     <p>
-
                         Phenology-based crop monitoring
                         workflow using Sentinel-2 imagery,
                         NDVI time series and Google
                         Earth Engine.
-
                     </p>
 
 
@@ -3790,66 +2848,43 @@
 
                     </div>
 
-
                 </div>
-
 
             </article>
 
 
-
-            <!-- =================================================
-                 PROJECT 4 — GIS SPATIAL ANALYSIS
-            ================================================== -->
+            <!-- PROJECT 4 -->
 
             <article class="project-card">
 
-
                 <div class="project-preview">
 
-
                     <div class="project-map-label">
-
                         Spatial Analysis
-
                     </div>
-
 
                     <div class="project-center-icon">
-
-                        <i
-                            class="fa-solid fa-chart-area"
-                        ></i>
-
+                        <i class="fa-solid fa-chart-area"></i>
                     </div>
-
 
                 </div>
 
 
-
                 <div class="project-content">
 
-
                     <div class="project-category">
-
                         GIS • Spatial Analysis
-
                     </div>
-
 
                     <h3>
                         GIS Spatial Analysis
                     </h3>
 
-
                     <p>
-
                         GIS workflows involving spatial
                         datasets, administrative boundaries,
                         thematic mapping, data preparation
                         and quality control.
-
                     </p>
 
 
@@ -3873,9 +2908,7 @@
 
                     </div>
 
-
                 </div>
-
 
             </article>
 
@@ -3885,7 +2918,6 @@
     </div>
 
 </section>
-
 
 
 <!-- =====================================================
@@ -3902,28 +2934,21 @@
 
         <div class="section-heading">
 
-
             <div class="section-number">
                 04 — SKILLS
             </div>
-
 
             <h2>
                 Technical toolkit.
             </h2>
 
-
             <p>
-
                 Tools and technologies I use for
                 spatial analysis, remote sensing,
                 WebGIS and geospatial development.
-
             </p>
 
-
         </div>
-
 
 
         <div class="skills-grid">
@@ -3931,48 +2956,28 @@
 
             <div class="skill-group">
 
-
                 <h3>
                     GIS & Mapping
                 </h3>
 
-
                 <div class="skill-list">
 
-                    <span class="skill">
-                        ArcGIS Pro
-                    </span>
-
-                    <span class="skill">
-                        QGIS
-                    </span>
-
-                    <span class="skill">
-                        ArcMap
-                    </span>
-
-                    <span class="skill">
-                        Global Mapper
-                    </span>
-
-                    <span class="skill">
-                        Mapbox
-                    </span>
+                    <span class="skill">ArcGIS Pro</span>
+                    <span class="skill">QGIS</span>
+                    <span class="skill">ArcMap</span>
+                    <span class="skill">Global Mapper</span>
+                    <span class="skill">Mapbox</span>
 
                 </div>
-
 
             </div>
 
 
-
             <div class="skill-group">
-
 
                 <h3>
                     Remote Sensing
                 </h3>
-
 
                 <div class="skill-list">
 
@@ -3998,88 +3003,51 @@
 
                 </div>
 
-
             </div>
 
 
-
             <div class="skill-group">
-
 
                 <h3>
                     Web Development
                 </h3>
 
-
                 <div class="skill-list">
 
-                    <span class="skill">
-                        HTML
-                    </span>
-
-                    <span class="skill">
-                        CSS
-                    </span>
-
-                    <span class="skill">
-                        JavaScript
-                    </span>
-
-                    <span class="skill">
-                        Leaflet
-                    </span>
-
-                    <span class="skill">
-                        GeoJSON
-                    </span>
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">Leaflet</span>
+                    <span class="skill">GeoJSON</span>
 
                 </div>
-
 
             </div>
 
 
-
             <div class="skill-group">
-
 
                 <h3>
                     Python & Spatial Data
                 </h3>
 
-
                 <div class="skill-list">
 
-                    <span class="skill">
-                        Python
-                    </span>
-
-                    <span class="skill">
-                        GeoPandas
-                    </span>
-
-                    <span class="skill">
-                        Rasterio
-                    </span>
-
-                    <span class="skill">
-                        PostGIS
-                    </span>
+                    <span class="skill">Python</span>
+                    <span class="skill">GeoPandas</span>
+                    <span class="skill">Rasterio</span>
+                    <span class="skill">PostGIS</span>
 
                 </div>
-
 
             </div>
 
 
-
             <div class="skill-group">
-
 
                 <h3>
                     Spatial Analysis
                 </h3>
-
 
                 <div class="skill-list">
 
@@ -4101,18 +3069,14 @@
 
                 </div>
 
-
             </div>
-
 
 
             <div class="skill-group">
 
-
                 <h3>
                     Data & Automation
                 </h3>
-
 
                 <div class="skill-list">
 
@@ -4134,7 +3098,6 @@
 
                 </div>
 
-
             </div>
 
 
@@ -4145,20 +3108,16 @@
 </section>
 
 
-
 <!-- =====================================================
      CONTACT
 ====================================================== -->
 
-<section
-    id="contact"
->
+<section id="contact">
 
     <div class="container">
 
 
         <div class="contact-box">
-
 
             <div class="contact-content">
 
@@ -4169,21 +3128,16 @@
 
 
                 <h2>
-
                     Have a GIS project
                     in mind?
-
                 </h2>
 
 
                 <p>
-
                     Let's discuss your spatial data,
                     WebGIS or remote sensing requirements
                     and turn them into a practical solution.
-
                 </p>
-
 
 
                 <div class="contact-buttons">
@@ -4197,15 +3151,9 @@
                         rel="noopener noreferrer"
                         class="contact-btn whatsapp-btn"
                     >
-
-                        <i
-                            class="fa-brands fa-whatsapp"
-                        ></i>
-
+                        <i class="fa-brands fa-whatsapp"></i>
                         WhatsApp Me
-
                     </a>
-
 
 
                     <!-- FIVERR -->
@@ -4216,15 +3164,9 @@
                         rel="noopener noreferrer"
                         class="contact-btn fiverr-btn"
                     >
-
-                        <i
-                            class="fa-solid fa-store"
-                        ></i>
-
+                        <i class="fa-solid fa-store"></i>
                         Hire Me on Fiverr
-
                     </a>
-
 
 
                     <!-- UPWORK -->
@@ -4235,15 +3177,9 @@
                         rel="noopener noreferrer"
                         class="contact-btn upwork-btn"
                     >
-
-                        <i
-                            class="fa-solid fa-briefcase"
-                        ></i>
-
+                        <i class="fa-solid fa-briefcase"></i>
                         Hire Me on Upwork
-
                     </a>
-
 
 
                     <!-- FREELANCER -->
@@ -4254,15 +3190,9 @@
                         rel="noopener noreferrer"
                         class="contact-btn freelancer-btn"
                     >
-
-                        <i
-                            class="fa-solid fa-user-tie"
-                        ></i>
-
+                        <i class="fa-solid fa-user-tie"></i>
                         Hire Me on Freelancer
-
                     </a>
-
 
 
                     <!-- LINKEDIN -->
@@ -4273,21 +3203,14 @@
                         rel="noopener noreferrer"
                         class="contact-btn linkedin-btn"
                     >
-
-                        <i
-                            class="fa-brands fa-linkedin-in"
-                        ></i>
-
+                        <i class="fa-brands fa-linkedin-in"></i>
                         LinkedIn
-
                     </a>
 
 
                 </div>
 
-
             </div>
-
 
         </div>
 
@@ -4296,9 +3219,7 @@
 </section>
 
 
-
 </main>
-
 
 
 <!-- =====================================================
@@ -4309,26 +3230,18 @@
 
     <div class="container footer-inner">
 
-
         <span>
-
             © 2026 Aurangzeb Rehmani.
             All rights reserved.
-
         </span>
-
 
         <span>
-
             GIS • WebGIS • Remote Sensing
-
         </span>
-
 
     </div>
 
 </footer>
-
 
 
 <!-- =====================================================
@@ -4337,301 +3250,357 @@
 
 <script>
 
+/* =========================================================
+   NAVBAR SCROLL
+========================================================= */
 
-    /* =====================================================
-       NAVBAR SCROLL
-    ====================================================== */
+const navbar =
+    document.getElementById("navbar");
 
-    const navbar =
-        document.getElementById("navbar");
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 25) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
+    }
+
+});
 
 
-    window.addEventListener(
-        "scroll",
-        () => {
+/* =========================================================
+   SCROLL PROGRESS
+========================================================= */
 
-            if (window.scrollY > 25) {
+const progress =
+    document.getElementById("scrollProgress");
 
-                navbar.classList.add(
-                    "scrolled"
-                );
+window.addEventListener("scroll", function () {
 
-            } else {
+    const scrollTop =
+        window.scrollY;
 
-                navbar.classList.remove(
-                    "scrolled"
-                );
+    const documentHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
 
-            }
+    const percentage =
+        documentHeight > 0
+            ? (scrollTop / documentHeight) * 100
+            : 0;
 
-        }
+    progress.style.width =
+        percentage + "%";
+
+});
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const mobileMenuBtn =
+    document.getElementById("mobileMenuBtn");
+
+const mobileMenu =
+    document.getElementById("mobileMenu");
+
+
+mobileMenuBtn.addEventListener("click", function () {
+
+    const isOpen =
+        mobileMenu.classList.toggle("open");
+
+    mobileMenuBtn.setAttribute(
+        "aria-expanded",
+        isOpen
+    );
+
+    if (isOpen) {
+
+        mobileMenuBtn.innerHTML =
+            '<i class="fa-solid fa-xmark"></i>';
+
+    } else {
+
+        mobileMenuBtn.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+
+    }
+
+});
+
+
+/* CLOSE MOBILE MENU AFTER CLICK */
+
+const mobileMenuLinks =
+    mobileMenu.querySelectorAll("a");
+
+mobileMenuLinks.forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
+        mobileMenu.classList.remove("open");
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenuBtn.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+});
+
+
+/* =========================================================
+   CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+========================================================= */
+
+document.addEventListener("click", function (event) {
+
+    const clickedInsideMenu =
+        mobileMenu.contains(event.target);
+
+    const clickedButton =
+        mobileMenuBtn.contains(event.target);
+
+    if (
+        !clickedInsideMenu &&
+        !clickedButton &&
+        mobileMenu.classList.contains("open")
+    ) {
+
+        mobileMenu.classList.remove("open");
+
+        mobileMenuBtn.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenuBtn.innerHTML =
+            '<i class="fa-solid fa-bars"></i>';
+
+    }
+
+});
+
+
+/* =========================================================
+   ACTIVE NAVIGATION
+========================================================= */
+
+const sections =
+    document.querySelectorAll("section[id]");
+
+const desktopLinks =
+    document.querySelectorAll(
+        ".nav-links a[href^='#']"
     );
 
 
+const observer =
+    new IntersectionObserver(
 
-    /* =====================================================
-       SCROLL PROGRESS
-    ====================================================== */
+        function (entries) {
 
-    const progress =
-        document.getElementById(
-            "scrollProgress"
-        );
+            entries.forEach(function (entry) {
 
+                if (entry.isIntersecting) {
 
-    window.addEventListener(
-        "scroll",
-        () => {
+                    desktopLinks.forEach(
+                        function (link) {
 
-            const scrollTop =
-                window.scrollY;
-
-
-            const documentHeight =
-                document.documentElement
-                    .scrollHeight
-                -
-                window.innerHeight;
-
-
-            const percentage =
-                documentHeight > 0
-                    ?
-                    (
-                        scrollTop /
-                        documentHeight
-                    ) * 100
-                    :
-                    0;
-
-
-            progress.style.width =
-                percentage + "%";
-
-        }
-    );
-
-
-
-    /* =====================================================
-       ACTIVE NAVIGATION
-    ====================================================== */
-
-    const sections =
-        document.querySelectorAll(
-            "section[id]"
-        );
-
-
-    const navLinks =
-        document.querySelectorAll(
-            ".nav-links a[href^='#']"
-        );
-
-
-    const observer =
-        new IntersectionObserver(
-
-            (entries) => {
-
-                entries.forEach(
-                    (entry) => {
-
-                        if (
-                            entry.isIntersecting
-                        ) {
-
-                            navLinks.forEach(
-                                (link) => {
-
-                                    link.classList
-                                        .remove(
-                                            "active"
-                                        );
-
-                                }
+                            link.classList.remove(
+                                "active"
                             );
 
-
-                            const activeLink =
-                                document.querySelector(
-                                    `.nav-links a[href="#${entry.target.id}"]`
-                                );
-
-
-                            if (activeLink) {
-
-                                activeLink.classList
-                                    .add(
-                                        "active"
-                                    );
-
-                            }
-
                         }
+                    );
 
+
+                    const active =
+                        document.querySelector(
+                            `.nav-links a[href="#${entry.target.id}"]`
+                        );
+
+
+                    if (active) {
+                        active.classList.add("active");
                     }
-                );
 
-            },
+                }
 
-            {
-                rootMargin:
-                    "-35% 0px -55% 0px"
+            });
+
+        },
+
+        {
+            rootMargin:
+                "-35% 0px -55% 0px"
+        }
+
+    );
+
+
+sections.forEach(function (section) {
+    observer.observe(section);
+});
+
+
+/* =========================================================
+   PROJECT CARD INTERACTION
+   DESKTOP ONLY
+========================================================= */
+
+const projectCards =
+    document.querySelectorAll(".project-card");
+
+
+projectCards.forEach(function (card) {
+
+    card.addEventListener(
+        "mousemove",
+        function (event) {
+
+            if (window.innerWidth <= 760) {
+                return;
             }
 
-        );
+            const rect =
+                card.getBoundingClientRect();
+
+            const x =
+                (
+                    event.clientX -
+                    rect.left
+                ) / rect.width - .5;
+
+            const y =
+                (
+                    event.clientY -
+                    rect.top
+                ) / rect.height - .5;
 
 
-    sections.forEach(
-        (section) => {
-
-            observer.observe(section);
-
-        }
-    );
-
-
-
-    /* =====================================================
-       PROJECT CARD INTERACTION
-    ====================================================== */
-
-    const projectCards =
-        document.querySelectorAll(
-            ".project-card"
-        );
-
-
-    projectCards.forEach(
-        (card) => {
-
-
-            card.addEventListener(
-                "mousemove",
-                (event) => {
-
-                    const rect =
-                        card.getBoundingClientRect();
-
-
-                    const x =
-                        (
-                            event.clientX -
-                            rect.left
-                        )
-                        /
-                        rect.width
-                        -
-                        0.5;
-
-
-                    const y =
-                        (
-                            event.clientY -
-                            rect.top
-                        )
-                        /
-                        rect.height
-                        -
-                        0.5;
-
-
-                    card.style.transform =
-                        `
-                        perspective(1000px)
-                        rotateX(${y * -1.5}deg)
-                        rotateY(${x * 1.5}deg)
-                        translateY(-8px)
-                        `;
-
-                }
-            );
-
-
-            card.addEventListener(
-                "mouseleave",
-                () => {
-
-                    card.style.transform =
-                        "";
-
-                }
-            );
+            card.style.transform =
+                `
+                perspective(1000px)
+                rotateX(${y * -1.5}deg)
+                rotateY(${x * 1.5}deg)
+                translateY(-8px)
+                `;
 
         }
     );
 
 
+    card.addEventListener(
+        "mouseleave",
+        function () {
 
-    /* =====================================================
-       SOCIAL ICON INTERACTION
-    ====================================================== */
-
-    const socialIcons =
-        document.querySelectorAll(
-            ".social-icon"
-        );
-
-
-    socialIcons.forEach(
-        (icon) => {
-
-
-            icon.addEventListener(
-                "mousemove",
-                (event) => {
-
-                    const rect =
-                        icon.getBoundingClientRect();
-
-
-                    const x =
-                        event.clientX -
-                        (
-                            rect.left +
-                            rect.width / 2
-                        );
-
-
-                    const y =
-                        event.clientY -
-                        (
-                            rect.top +
-                            rect.height / 2
-                        );
-
-
-                    icon.style.transform =
-                        `
-                        translate(
-                            ${x * 0.12}px,
-                            ${y * 0.12}px
-                        )
-                        scale(1.08)
-                        `;
-
-                }
-            );
-
-
-            icon.addEventListener(
-                "mouseleave",
-                () => {
-
-                    icon.style.transform =
-                        "";
-
-                }
-            );
+            card.style.transform = "";
 
         }
     );
 
+});
+
+
+/* =========================================================
+   SOCIAL ICON INTERACTION
+   DESKTOP ONLY
+========================================================= */
+
+const socialIcons =
+    document.querySelectorAll(".social-icon");
+
+
+socialIcons.forEach(function (icon) {
+
+    icon.addEventListener(
+        "mousemove",
+        function (event) {
+
+            if (window.innerWidth <= 760) {
+                return;
+            }
+
+            const rect =
+                icon.getBoundingClientRect();
+
+            const x =
+                event.clientX -
+                (
+                    rect.left +
+                    rect.width / 2
+                );
+
+            const y =
+                event.clientY -
+                (
+                    rect.top +
+                    rect.height / 2
+                );
+
+
+            icon.style.transform =
+                `
+                translate(
+                    ${x * .12}px,
+                    ${y * .12}px
+                )
+                scale(1.08)
+                `;
+
+        }
+    );
+
+
+    icon.addEventListener(
+        "mouseleave",
+        function () {
+
+            icon.style.transform = "";
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   ESCAPE KEY CLOSES MOBILE MENU
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape" &&
+            mobileMenu.classList.contains("open")
+        ) {
+
+            mobileMenu.classList.remove("open");
+
+            mobileMenuBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            mobileMenuBtn.innerHTML =
+                '<i class="fa-solid fa-bars"></i>';
+
+        }
+
+    }
+);
 
 </script>
 
 
 </body>
-
 </html>
